@@ -101,10 +101,9 @@ Aggregate [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,CO
 ```
 and the Physical Plan is:
 ```
-Aggregate false, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,Coalesce(SUM(PartialCount#117L),0) AS c2#109L,CombineSum(PartialSum#118) AS s#106,MAX(PartialMax#119) AS m#107,(CAST(SUM(PartialSum#120L), DoubleType) / CAST(SUM(PartialCount#121L), DoubleType)) AS a#108,CombineAndCount(partialSets#122) AS c6#110L]
- Aggregate true, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,COUNT(CAST(ps_availqty#27, LongType)) AS PartialCount#121L,SUM(CAST(ps_availqty#27, LongType)) AS PartialSum#120L,MAX(ps_supplycost#28) AS PartialMax#119,SUM(l_extendedprice#13) AS PartialSum#118,AddToHashSet(o_orderkey#0) AS partialSets#122,COUNT(1) AS PartialCount#117L]
-  Project [l_returnflag#16,l_linestatus#17,ps_availqty#27,ps_supplycost#28,l_extendedprice#13,o_orderkey#0]
-   PhysicalRDD [o_orderkey#0,o_custkey#1,....
+Aggregate false, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,Coalesce(SUM(PartialCount#1817L),0) AS _c2#639L,CombineSum(PartialSum#1818) AS s#636,MAX(PartialMax#1819) AS m#637,(CAST(SUM(PartialSum#1820L), DoubleType) / CAST(SUM(PartialCount#1821L), DoubleType)) AS a#638,CombineAndCount(partialSets#1822) AS _c6#640L]
+ Aggregate true, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,COUNT(CAST(ps_availqty#27, LongType)) AS PartialCount#1821L,SUM(CAST(ps_availqty#27, LongType)) AS PartialSum#1820L,MAX(ps_supplycost#28) AS PartialMax#1819,SUM(l_extendedprice#13) AS PartialSum#1818,AddToHashSet(o_orderkey#0) AS partialSets#1822,COUNT(1) AS PartialCount#1817L]
+  InMemoryColumnarTableScan [l_returnfla...
 ```
 This is executed on Spark by reading the in memory relation and performing an aggregation.
 
