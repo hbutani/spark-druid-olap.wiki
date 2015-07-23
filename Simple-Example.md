@@ -102,8 +102,15 @@ Aggregate false, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatu
 ```
 This is executed on Spark by reading the in memory relation and performing an aggregation.
 
-Running a similar query against the _orderLineItemPartSupplierOLAP_ table has the same Logical Plan, but the following Physical Plan. The Aggregation is handled as a DruidQuery.
+Running a similar query against the _orderLineItemPartSupplierOLAP_ table has the same Logical Plan.
+```scala
+val q1OLAP = sql("""select l_returnflag, l_linestatus, count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, 
+       avg(ps_availqty) as a,count(distinct o_orderkey)  
+       from orderLineItemPartSupplierOLAP
+       group by l_returnflag, l_linestatus""")
+```
 
+But the following Physical Plan. The Aggregation is handled as a DruidQuery.
 ```scala
 Project [l_returnflag#69,l_linestatus#70,alias-1#112L AS c2#109L,alias-2#111 AS s#106,alias-3#115 AS m#107,alias-4#113 AS a#108,alias-7#114L AS c6#110L]
  PhysicalRDD [alias-2#111,alias-3#115,alias-7#114L,alias-4#113,l_returnflag#69,l_linestatus#70,alias-1#112L], DruidRDD[2] at RDD at DruidRDD.scala:16
