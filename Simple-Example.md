@@ -1,0 +1,10 @@
+Here we walk you through the _rewrite_ of a basic SQL aggregation query. The query is on the TPCH dataset. This is to give you a sense of the various components involved and the DDL required to link the _raw data_ with the _Druid Index_. 
+
+## Setup
+The setup for this example requires denormalizing the TPCH dataset, and creating a Druid index on this dataset.
+## Generate TPCH data
+We choose the TPCH dataset because of its familiarity and set of 22 queries, which represent a good starting set. 
+In order to build the Druid index, TPCH data needs to be denormalized. We build a [simple load tool](https://github.com/SparklineData/tpch-spark-druid) to generate a denormalized fact table from output of the TPCHGen program.
+
+## Load Druid Index
+We build a Druid Index of this fact data. We used the following [index configuration](https://github.com/SparklineData/tpch-spark-druid/blob/master/druid/tpch_index_task.json). Instructions on creating a quick index (for datascale1) can be found [here](https://github.com/SparklineData/tpch-spark-druid/blob/master/druid/Notes.md). 
