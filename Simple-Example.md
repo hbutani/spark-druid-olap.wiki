@@ -83,15 +83,15 @@ We are finally ready to run queries. Consider the following aggregation query:
 ```scala
 val q1 = sql("""select l_returnflag, l_linestatus, count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, 
        avg(ps_availqty) as a,count(distinct o_orderkey)  
-       from orderLineItemPartSupplierBase 
+       from orderLineItemPartSupplier 
        group by l_returnflag, l_linestatus""")
 ```
 
 The Logical Plan for this query is:
 ```scala
-Aggregate [l_returnflag#69,l_linestatus#70], [l_returnflag#69,l_linestatus#70,COUNT(1) AS c2#109L,SUM(l_extendedprice#66) AS s#106,MAX(ps_supplycost#81) AS m#107,AVG(CAST(ps_availqty#80, LongType)) AS a#108,COUNT(DISTINCT o_orderkey#53) AS c6#110L]
- Subquery orderLineItemPartSupplier
-  Relation[o_orderkey#53,o_custkey#54....
+Aggregate [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,COUNT(1) AS _c2#644L,SUM(l_extendedprice#13) AS s#641,MAX(ps_supplycost#28) AS m#642,AVG(CAST(ps_availqty#27, LongType)) AS a#643,COUNT(DISTINCT o_orderkey#0) AS _c6#645L]
+ Project [l_returnflag#16,l_linestatus#17,ps_availqty#27,ps_supplycost#28,l_extendedprice#13,o_orderkey#0]
+  InMemoryRelation [o_orderkey#0,o_custkey#1....
 ```
 and the Physical Plan is:
 ```
