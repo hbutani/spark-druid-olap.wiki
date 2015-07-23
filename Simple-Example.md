@@ -27,6 +27,12 @@ bin/spark-shell --executor-memory 4G --properties-file  /Users/hbutani/sparkline
 - pass the spark-csv, spark-dateTime and spark-druid jars
 - we use this [properties file](https://github.com/SparklineData/tpch-spark-druid/blob/master/sparkshell/spark.properties)
 
+### Setup the DruidPlanner
+Add the Druid DataSource rewrite rules as extraStrategies to the sqlContext
+```scala
+import org.apache.spark.sql.sources.druid.DruidPlanner
+DruidPlanner(sqlContext)
+```
 ### Define the Base Fact Table
 ```scala
 sql(
