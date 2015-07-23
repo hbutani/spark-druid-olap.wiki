@@ -16,3 +16,4 @@ The assumptions are:
 
 The *Spark-Druid* DataSource and Rewrite Rules than provide the capability of rewriting eligible SQL queries against the raw data into Druid Queries. 
 
+![Overall Picture](https://github.com/SparklineData/spark-druid-olap/blob/master/docs/druidSparkOverall.png)
