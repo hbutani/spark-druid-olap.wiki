@@ -68,9 +68,112 @@ sql(s"""CREATE TEMPORARY TABLE orderLineItemPartSupplierOLAP
 ```
 The_orderLineItemPartSupplierOLAP_ table connects the orderLineItemPartSupplierBase table with the Druid "tpch" datasource. It is based on the org.sparklinedata.druid DataSource, that can be configured with the following settings:
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Name        | Description           |
+| ------------- |:-------------:|
+| sourceDataframe      | The DataFrame with the raw data |
+| timeDimensionColumn      | The column that represents time in the Druid Index      |
+| druidDatasource | the dataSource in druid      |
+| druidHost/Port | connect info to the Druid broker |
+| columnMapping | mapping of names from the raw schema to Druid |
+| functionalDependencies | this for future use |
 
+## The Sample Query
+We are finally ready to run queries. Consider the following aggregation query:
+
+```scala
+val q1 = sql("""select l_returnflag, l_linestatus, count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, 
+       avg(ps_availqty) as a,count(distinct o_orderkey)  
+       from orderLineItemPartSupplierBase 
+       group by l_returnflag, l_linestatus""")
+```
+
+The Logical Plan for this query is:
+```scala
+Aggregate [l_returnflag#69,l_linestatus#70], [l_returnflag#69,l_linestatus#70,COUNT(1) AS c2#109L,SUM(l_extendedprice#66) AS s#106,MAX(ps_supplycost#81) AS m#107,AVG(CAST(ps_availqty#80, LongType)) AS a#108,COUNT(DISTINCT o_orderkey#53) AS c6#110L]
+ Subquery orderLineItemPartSupplier
+  Relation[o_orderkey#53,o_custkey#54....
+```
+and the Physical Plan is:
+```
+Aggregate false, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,Coalesce(SUM(PartialCount#117L),0) AS c2#109L,CombineSum(PartialSum#118) AS s#106,MAX(PartialMax#119) AS m#107,(CAST(SUM(PartialSum#120L), DoubleType) / CAST(SUM(PartialCount#121L), DoubleType)) AS a#108,CombineAndCount(partialSets#122) AS c6#110L]
+ Aggregate true, [l_returnflag#16,l_linestatus#17], [l_returnflag#16,l_linestatus#17,COUNT(CAST(ps_availqty#27, LongType)) AS PartialCount#121L,SUM(CAST(ps_availqty#27, LongType)) AS PartialSum#120L,MAX(ps_supplycost#28) AS PartialMax#119,SUM(l_extendedprice#13) AS PartialSum#118,AddToHashSet(o_orderkey#0) AS partialSets#122,COUNT(1) AS PartialCount#117L]
+  Project [l_returnflag#16,l_linestatus#17,ps_availqty#27,ps_supplycost#28,l_extendedprice#13,o_orderkey#0]
+   PhysicalRDD [o_orderkey#0,o_custkey#1,....
+```
+This is executed on Spark by reading the in memory relation and performing an aggregation.
+
+Running a similar query against the _orderLineItemPartSupplierOLAP_ table has the same Logical Plan, but the following Physical Plan. The Aggregation is handled as a DruidQuery.
+
+```scala
+Project [l_returnflag#69,l_linestatus#70,alias-1#112L AS c2#109L,alias-2#111 AS s#106,alias-3#115 AS m#107,alias-4#113 AS a#108,alias-7#114L AS c6#110L]
+ PhysicalRDD [alias-2#111,alias-3#115,alias-7#114L,alias-4#113,l_returnflag#69,l_linestatus#70,alias-1#112L], DruidRDD[2] at RDD at DruidRDD.scala:16
+```
+
+The query sent to Druid is:
+```scala
+{
+  "jsonClass" : "GroupByQuerySpec",
+  "queryType" : "groupBy",
+  "dataSource" : "tpch",
+  "dimensions" : [ {
+    "jsonClass" : "DefaultDimensionSpec",
+    "type" : "default",
+    "dimension" : "l_returnflag",
+    "outputName" : "l_returnflag"
+  }, {
+    "jsonClass" : "DefaultDimensionSpec",
+    "type" : "default",
+    "dimension" : "l_linestatus",
+    "outputName" : "l_linestatus"
+  } ],
+  "granularity" : "all",
+  "aggregations" : [ {
+    "jsonClass" : "FunctionAggregationSpec",
+    "type" : "count",
+    "name" : "alias-1",
+    "fieldName" : "count"
+  }, {
+    "jsonClass" : "FunctionAggregationSpec",
+    "type" : "doubleSum",
+    "name" : "alias-2",
+    "fieldName" : "l_extendedprice"
+  }, {
+    "jsonClass" : "FunctionAggregationSpec",
+    "type" : "doubleMax",
+    "name" : "alias-3",
+    "fieldName" : "ps_supplycost"
+  }, {
+    "jsonClass" : "FunctionAggregationSpec",
+    "type" : "longSum",
+    "name" : "alias-5",
+    "fieldName" : "sum_ps_availqty"
+  }, {
+    "jsonClass" : "FunctionAggregationSpec",
+    "type" : "count",
+    "name" : "alias-6",
+    "fieldName" : "count"
+  }, {
+    "jsonClass" : "CardinalityAggregationSpec",
+    "type" : "cardinality",
+    "name" : "alias-7",
+    "fieldNames" : [ "o_orderkey" ],
+    "byRow" : true
+  } ],
+  "postAggregations" : [ {
+    "jsonClass" : "ArithmeticPostAggregationSpec",
+    "type" : "arithmetic",
+    "name" : "alias-4",
+    "fn" : "/",
+    "fields" : [ {
+      "jsonClass" : "FieldAccessPostAggregationSpec",
+      "type" : "fieldAccess",
+      "fieldName" : "alias-5"
+    }, {
+      "jsonClass" : "FieldAccessPostAggregationSpec",
+      "type" : "fieldAccess",
+      "fieldName" : "alias-6"
+    } ]
+  } ],
+  "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-12-31T16:00:00.000-08:00" ]
+}
+```
