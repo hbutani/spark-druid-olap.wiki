@@ -8,3 +8,11 @@ In order to build the Druid index, TPCH data needs to be denormalized. We build 
 
 ## Load Druid Index
 We build a Druid Index of this fact data. We used the following [index configuration](https://github.com/SparklineData/tpch-spark-druid/blob/master/druid/tpch_index_task.json). Instructions on creating a quick index (for datascale1) can be found [here](https://github.com/SparklineData/tpch-spark-druid/blob/master/druid/Notes.md). 
+
+## The Overall Picture
+The assumptions are:
+* 'Fact' data is landing in hdfs/s3, and a Druid Index is kept upto date.
+* The raw 'Fact' data is accessible from Spark.
+
+The *Spark-Druid* DataSource and Rewrite Rules than provide the capability of rewriting eligible SQL queries against the raw data into Druid Queries. 
+
