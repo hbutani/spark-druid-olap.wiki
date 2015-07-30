@@ -1,6 +1,7 @@
 These are against the denormalized(flattened) TPCH sales star schema as described in the [Simple Example](https://github.com/SparklineData/spark-druid-olap/wiki/Simple-Example)
 
 Example List:
+
 1. [Basic Aggregation](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#basic-aggregation)
 2. [Basic Aggregation with SubQuery](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#basic-aggregation-on-subquery)
 
@@ -153,3 +154,6 @@ Project [f#122,s#123,alias-1#125L AS c2#124L]
 **Rewrites:**
 - Similar to basicAgg query
 - Projection above PhysicalRDD Operator maps Druid output to original query Attributes. Details on mapping described [here](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
+
+
+1. 
