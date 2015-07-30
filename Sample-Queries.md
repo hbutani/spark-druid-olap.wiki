@@ -90,3 +90,62 @@ Project [l_returnflag#69,l_linestatus#70,alias-1#112L AS c2#109L,alias-2#111 AS 
     "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-12-31T16:00:00.000-08:00" ]
   }
 ```
+
+**Rewrites:**
+- Grouping Expressions were translated to DefaultDimensionSpecs
+- Count(*) translated to FunctionAggregationSpec(type=count)
+- Sum/Min/Max translated to corresponding FunctionAggregationSpec
+- Avg translated to ArithmeticPostAggregationSpec and a pair of FunctionAggregationSpecs
+
+### Basic Aggregation on SubQuery
+**SQL**
+```sql
+select f, s, count(*)  
+from (select l_returnflag f, l_linestatus s from orderLineItemPartSupplier) t 
+group by f, s
+```
+
+**Logical Plan**
+```
+Aggregate [f#122,s#123], [f#122,s#123,COUNT(1) AS c2#124L]
+ Project [l_returnflag#69 AS f#122,l_linestatus#70 AS s#123]
+  Relation[o_orderkey#53,o_custkey#54,....
+```
+
+**Physical Plan**
+```
+Project [f#122,s#123,alias-1#125L AS c2#124L]
+ PhysicalRDD [f#122,s#123,alias-1#125L], DruidRDD[3] at RDD at DruidRDD.scala:16
+```
+
+**Druid Query**
+```
+{
+    "jsonClass" : "GroupByQuerySpec",
+    "queryType" : "groupBy",
+    "dataSource" : "tpch",
+    "dimensions" : [ {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_returnflag",
+      "outputName" : "f"
+    }, {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_linestatus",
+      "outputName" : "s"
+    } ],
+    "granularity" : "all",
+    "aggregations" : [ {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "count",
+      "name" : "alias-1",
+      "fieldName" : "count"
+    } ],
+    "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-12-31T16:00:00.000-08:00" ]
+  }
+```
+
+**Rewrites:**
+- Similar to basicAgg query
+- Projection above PhysicalRDD Operator maps Druid output to original query Attributes. Details on mapping described [here](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
