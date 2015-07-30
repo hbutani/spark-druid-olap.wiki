@@ -20,5 +20,73 @@ Aggregate [l_returnflag#69,l_linestatus#70], [l_returnflag#69,l_linestatus#70,CO
 ```
 Project [l_returnflag#69,l_linestatus#70,alias-1#112L AS c2#109L,alias-2#111 AS s#106,alias-3#115 AS m#107,alias-4#113 AS a#108,alias-7#114L AS c6#110L]
  PhysicalRDD [alias-2#111,alias-3#115,alias-7#114L,alias-4#113,l_returnflag#69,l_linestatus#70,alias-1#112L], DruidRDD[2] at RDD at DruidRDD.scala:16
+```
 
+**Druid Query**
+```
+{
+    "jsonClass" : "GroupByQuerySpec",
+    "queryType" : "groupBy",
+    "dataSource" : "tpch",
+    "dimensions" : [ {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_returnflag",
+      "outputName" : "l_returnflag"
+    }, {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_linestatus",
+      "outputName" : "l_linestatus"
+    } ],
+    "granularity" : "all",
+    "aggregations" : [ {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "count",
+      "name" : "alias-1",
+      "fieldName" : "count"
+    }, {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "doubleSum",
+      "name" : "alias-2",
+      "fieldName" : "l_extendedprice"
+    }, {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "doubleMax",
+      "name" : "alias-3",
+      "fieldName" : "ps_supplycost"
+    }, {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "longSum",
+      "name" : "alias-5",
+      "fieldName" : "sum_ps_availqty"
+    }, {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "count",
+      "name" : "alias-6",
+      "fieldName" : "count"
+    }, {
+      "jsonClass" : "CardinalityAggregationSpec",
+      "type" : "cardinality",
+      "name" : "alias-7",
+      "fieldNames" : [ "o_orderkey" ],
+      "byRow" : true
+    } ],
+    "postAggregations" : [ {
+      "jsonClass" : "ArithmeticPostAggregationSpec",
+      "type" : "arithmetic",
+      "name" : "alias-4",
+      "fn" : "/",
+      "fields" : [ {
+        "jsonClass" : "FieldAccessPostAggregationSpec",
+        "type" : "fieldAccess",
+        "fieldName" : "alias-5"
+      }, {
+        "jsonClass" : "FieldAccessPostAggregationSpec",
+        "type" : "fieldAccess",
+        "fieldName" : "alias-6"
+      } ]
+    } ],
+    "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-12-31T16:00:00.000-08:00" ]
+  }
 ```
