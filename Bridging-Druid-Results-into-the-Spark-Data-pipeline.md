@@ -9,8 +9,9 @@ This map as populated as expressions from the Aggregate Operator are added to th
 
 ## Setting up the Output Schema of the PhysicalRDD Operator that wraps the Druid RDD
 The Physical Plan in Spark contains a PhysicalRDD Operator at its base that wraps the [DruidRDD](https://github.com/SparklineData/spark-druid-olap/blob/master/src/main/scala/org/sparklinedata/druid/DruidRDD.scala) build by the [DruidRelation](https://github.com/SparklineData/spark-druid-olap/blob/master/src/main/scala/org/sparklinedata/druid/DruidRelation.scala). More on the overall translation process can be found here ???
-The schema for the PhysicalRDD Operator is formed by creating a StructType of each of the columns in the Map maintained by the DruidQueryBuilder. For Grouping Expressions that were AttributeReferences in the original Plan, we reuse their ExprIds; for non AttributeReferences new ExprIds are generated. 
+The schema for the PhysicalRDD Operator is formed by creating a StructType of each of the columns in the Map maintained by the DruidQueryBuilder. For Grouping Expressions that were AttributeReferences in the original Plan, we reuse their ExprIds; for non AttributeReferences new ExprIds are generated. This way any resolved AttributeReferences above the replaced Plan SubTree are still valid and point to the correct child Attribute in the rewritten Plan.
 
 ## Projection on top of the PhysicalRDD Operator.
-The Projection Operator exposes the same schema as the Aggregation Operator it replaces. Its ProjectionList is formed from the aggregation expressions of the original Agg. Operator. Each expression is transformed by replacing any expressions that have output columns in the child PhysicalRDD to AttributeReferences. This mapping relation is exactly what the DruidQueryBuilder map provides. The following rules are followed:
-* The AttributeReference 
+The Projection Operator exposes the same schema as the Aggregation Operator it replaces. Its ProjectionList is formed from the aggregation expressions of the original Agg. Operator. Any expressions that were mapped to Druid Result columns are replaced by AttributeReferences to the child PhysicalRDD Attributes. The following rules are followed:
+- If needed the AttributeReference is wrapped in a cast to convert to the original Spark Plan's dataType.
+- AttributeReferences in the original Plan carry the original ExprId, so that references above this Operator remain valid. Names from the original AttributeReference are also maintained by wrapping the new AttributeReference in an Alias.
