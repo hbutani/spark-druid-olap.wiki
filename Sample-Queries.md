@@ -273,3 +273,89 @@ Sort [f#113 ASC,s#114 ASC], true
 **Rewrites:**
 - The predicate on the timeDimension column _l_shipdate_ is converted to a Interval: "1992-12-31T16:00:00.000-08:00/1997-09-02T01:00:00.001-07:00"
 - Predicates on s_nation and c_nation is translated to LogicalFilterSpec and SelectorFilterSpecs
+
+### Comparison Filter
+**SQL logic**
+```scala
+val shipDtPredicate = dateTime('l_shipdate) <= (dateTime("1997-12-01") - 90.day)
+
+    val df = sqlAndLog("dimFilter4",
+      date"""
+      select s_nation, count(*) as count_order
+      from
+      (
+         select l_returnflag as f, l_linestatus as s, l_shipdate,
+         s_region, s_nation, c_nation, p_type
+         from orderLineItemPartSupplier
+      ) t
+      where $shipDtPredicate and s_nation >= 'FRANCE'
+      group by s_nation
+      order by s_nation
+""")
+```
+
+**SQL**
+```sql
+      select s_nation, count(*) as count_order
+      from
+      (
+         select l_returnflag as f, l_linestatus as s, l_shipdate,
+         s_region, s_nation, c_nation, p_type
+         from orderLineItemPartSupplier
+      ) t
+      where dateIsBeforeOrEqual(dateTime(`l_shipdate`),dateMinus(dateTime("1997-12-01"),period("P90D"))) and s_nation >= 'FRANCE'
+      group by s_nation
+      order by s_nation
+```
+
+**Logical Plan**
+```
+Sort [s_nation#88 ASC], true
+ Aggregate [s_nation#88], [s_nation#88,COUNT(1) AS count_order#106L]
+  Project [s_nation#88]
+   Filter (scalaUDF(scalaUDF(l_shipdate#71),scalaUDF(scalaUDF(1997-12-01),scalaUDF(P90D))) && (s_nation#88 >= FRANCE))
+    Relation[o_orderkey#53,o_custkey#54,o_orderstatus...
+```
+
+**Physical Plan**
+```
+Sort [s_nation#88 ASC], true
+ Project [s_nation#88,alias-1#115L AS count_order#106L]
+  PhysicalRDD [s_nation#88,alias-1#115L], DruidRDD[2] at RDD at DruidRDD.scala:16
+```
+
+**Druid Query**
+```
+{
+    "jsonClass" : "GroupByQuerySpec",
+    "queryType" : "groupBy",
+    "dataSource" : "tpch",
+    "dimensions" : [ {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "s_nation",
+      "outputName" : "s_nation"
+    } ],
+    "granularity" : "all",
+    "filter" : {
+      "jsonClass" : "JavascriptFilterSpec",
+      "type" : "javascript",
+      "dimension" : "s_nation",
+      "function" : "function(x) { return(x >= 'FRANCE') }"
+    },
+    "aggregations" : [ {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "count",
+      "name" : "alias-1",
+      "fieldName" : "count"
+    } ],
+    "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-09-02T01:00:00.001-07:00" ]
+  },
+  "intervalSplits" : [ {
+    "start" : 725846400000,
+    "end" : 873187200001
+  }
+```
+
+**Rewrites:**
+- The predicate `s_nation >= 'FRANCE'` is translated to a JavascriptFilterSpec
