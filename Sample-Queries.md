@@ -156,4 +156,119 @@ Project [f#122,s#123,alias-1#125L AS c2#124L]
 - Projection above PhysicalRDD Operator maps Druid output to original query Attributes. Details on mapping described [here](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
 
 
-1. 
+### Interval and Dimension Filters
+**SQL logic**
+```scala
+val shipDtPredicate = dateTime('l_shipdate) <= (dateTime("1997-12-01") - 90.day)
+
+    val df = sqlAndLog("intervalFilter",
+      date"""
+      select f, s, count(*) as count_order
+      from
+      (
+         select l_returnflag as f, l_linestatus as s, l_shipdate, s_region, s_nation, c_nation
+         from orderLineItemPartSupplier
+      ) t
+      where $shipDtPredicate and ((s_nation = 'FRANCE' and c_nation = 'GERMANY') or
+                                  (c_nation = 'FRANCE' and s_nation = 'GERMANY')
+                                 )
+      group by f,s
+      order by f,s
+""")
+```
+
+**SQL**
+```sql
+      select f, s, count(*) as count_order
+      from
+      (
+         select l_returnflag as f, l_linestatus as s, l_shipdate, s_region, s_nation, c_nation
+         from orderLineItemPartSupplier
+      ) t
+      where dateIsBeforeOrEqual(dateTime(`l_shipdate`),dateMinus(dateTime("1997-12-01"),period("P90D"))) and ((s_nation = 'FRANCE' and c_nation = 'GERMANY') or
+                                  (c_nation = 'FRANCE' and s_nation = 'GERMANY')
+                                 )
+      group by f,s
+      order by f,s
+```
+
+**Logical Plan**
+```
+Sort [f#113 ASC,s#114 ASC], true
+ Aggregate [f#113,s#114], [f#113,s#114,COUNT(1) AS count_order#106L]
+  Project [l_returnflag#69 AS f#113,l_linestatus#70 AS s#114]
+   Filter (scalaUDF(scalaUDF(l_shipdate#71),scalaUDF(scalaUDF(1997-12-01),scalaUDF(P90D))) && (((s_nation#88 = FRANCE) && (c_nation#104 = GERMANY)) || ((c_nation#104 = FRANCE) && (s_nation#88 = GERMANY))))
+    Relation[o_orderkey#53,o_custkey#54,o_orderstatus#55,...
+```
+
+**Physical Plan**
+```
+Sort [f#113 ASC,s#114 ASC], true
+ Project [f#113,s#114,alias-1#115L AS count_order#106L]
+  PhysicalRDD [f#113,s#114,alias-1#115L], DruidRDD[2] at RDD at DruidRDD.scala:16
+```
+
+**Druid Query**
+```
+{
+    "jsonClass" : "GroupByQuerySpec",
+    "queryType" : "groupBy",
+    "dataSource" : "tpch",
+    "dimensions" : [ {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_returnflag",
+      "outputName" : "f"
+    }, {
+      "jsonClass" : "DefaultDimensionSpec",
+      "type" : "default",
+      "dimension" : "l_linestatus",
+      "outputName" : "s"
+    } ],
+    "granularity" : "all",
+    "filter" : {
+      "jsonClass" : "LogicalFilterSpec",
+      "type" : "or",
+      "fields" : [ {
+        "jsonClass" : "LogicalFilterSpec",
+        "type" : "and",
+        "fields" : [ {
+          "jsonClass" : "SelectorFilterSpec",
+          "type" : "selector",
+          "dimension" : "s_nation",
+          "value" : "FRANCE"
+        }, {
+          "jsonClass" : "SelectorFilterSpec",
+          "type" : "selector",
+          "dimension" : "c_nation",
+          "value" : "GERMANY"
+        } ]
+      }, {
+        "jsonClass" : "LogicalFilterSpec",
+        "type" : "and",
+        "fields" : [ {
+          "jsonClass" : "SelectorFilterSpec",
+          "type" : "selector",
+          "dimension" : "c_nation",
+          "value" : "FRANCE"
+        }, {
+          "jsonClass" : "SelectorFilterSpec",
+          "type" : "selector",
+          "dimension" : "s_nation",
+          "value" : "GERMANY"
+        } ]
+      } ]
+    },
+    "aggregations" : [ {
+      "jsonClass" : "FunctionAggregationSpec",
+      "type" : "count",
+      "name" : "alias-1",
+      "fieldName" : "count"
+    } ],
+    "intervals" : [ "1992-12-31T16:00:00.000-08:00/1997-09-02T01:00:00.001-07:00" ]
+  }
+```
+
+**Rewrites:**
+- The predicate on the timeDimension column _l_shipdate_ is converted to a Interval: "1992-12-31T16:00:00.000-08:00/1997-09-02T01:00:00.001-07:00"
+- Predicates on s_nation and c_nation is translated to LogicalFilterSpec and SelectorFilterSpecs
