@@ -5,6 +5,7 @@ Example List:
 1. [Basic Aggregation](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#basic-aggregation)
 2. [Basic Aggregation with SubQuery](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#basic-aggregation-on-subquery)
 3. [Interval and Dimension Filters](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#interval-and-dimension-filters)
+4. [Comparison Filter](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries#comparison-filter)
 
 ### Basic Aggregation
 **SQL**
