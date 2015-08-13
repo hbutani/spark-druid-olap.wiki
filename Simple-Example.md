@@ -61,7 +61,7 @@ df.cache
 
 ### Define the Druid connected Fact Table
 ```scala
-sql(s"""CREATE TEMPORARY TABLE orderLineItemPartSupplierOLAP
+sql(s"""CREATE TEMPORARY TABLE orderLineItemPartSupplier
       USING org.sparklinedata.druid
       OPTIONS (sourceDataframe "orderLineItemPartSupplierBase",
       timeDimensionColumn "l_shipdate",
@@ -89,7 +89,7 @@ We are finally ready to run queries. Consider the following aggregation query:
 ```scala
 val q1 = sql("""select l_returnflag, l_linestatus, count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, 
        avg(ps_availqty) as a,count(distinct o_orderkey)  
-       from orderLineItemPartSupplier 
+       from orderLineItemPartSupplierBase 
        group by l_returnflag, l_linestatus""")
 ```
 
@@ -111,7 +111,7 @@ Running a similar query against the _orderLineItemPartSupplierOLAP_ table has th
 ```scala
 val q1OLAP = sql("""select l_returnflag, l_linestatus, count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, 
        avg(ps_availqty) as a,count(distinct o_orderkey)  
-       from orderLineItemPartSupplierOLAP
+       from orderLineItemPartSupplier
        group by l_returnflag, l_linestatus""")
 ```
 
