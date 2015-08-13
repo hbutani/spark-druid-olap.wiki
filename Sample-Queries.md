@@ -163,7 +163,7 @@ Project [f#122,s#123,alias-1#125L AS c2#124L]
 ```scala
 val shipDtPredicate = dateTime('l_shipdate) <= (dateTime("1997-12-01") - 90.day)
 
-    val df = sqlAndLog("intervalFilter",
+    val df = sql(
       date"""
       select f, s, count(*) as count_order
       from
@@ -280,7 +280,7 @@ Sort [f#113 ASC,s#114 ASC], true
 ```scala
 val shipDtPredicate = dateTime('l_shipdate) <= (dateTime("1997-12-01") - 90.day)
 
-    val df = sqlAndLog("dimFilter4",
+    val df = sql(
       date"""
       select s_nation, count(*) as count_order
       from
