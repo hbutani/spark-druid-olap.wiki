@@ -12,4 +12,4 @@ localhost:8090/druid/indexer/v1/task
 
 The overlord listens on port 8090 and indexing commands can be posted to it. The [Index Json](https://github.com/SparklineData/tpch-spark-druid/blob/master/druid/tpch_index_task.json) in this case points the TPCH datascale1 denormalized dataset.
 
-The Status of the Indexing can be viewed at (localhost:8090/console.html). Note that the local indexing service takes several hours to index even the datascale 1 TPCH dataset. For development purposes consider indexing only a small sample/subset of the datascale1 dataset.
+The Status of the Indexing can be viewed at (http://localhost:8090/console.html). Note that the local indexing service takes several hours to index even the datascale 1 TPCH dataset. For development purposes consider indexing only a small sample/subset of the datascale1 dataset.
