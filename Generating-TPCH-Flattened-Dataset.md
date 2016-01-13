@@ -8,7 +8,11 @@ These instructions are for creating the _Flattened_ dataset when running locally
 
 4. Issue the following to create the flattened dataset:
 ```scala
-bin/spark-submit --packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2,SparklineData:spark-druid-olap:0.0.2   --class org.sparklinedata.tpch.TpchGenMain   /Users/hbutani/sparkline/tpch-spark-druid/tpchData/target/scala-2.10/tpchdata-assembly-0.0.1.jar   --baseDir /Users/hbutani/tpch/ --scale 1
+bin/spark-submit \
+--packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2,SparklineData:spark-druid-olap:0.0.2 \
+--class org.sparklinedata.tpch.TpchGenMain   \
+/Users/hbutani/sparkline/tpch-spark-druid/tpchData/target/scala-2.10/tpchdata-assembly-0.0.1.jar \
+--baseDir /Users/hbutani/tpch/ --scale 1
 ```
 where:
   - "/Users/hbutani/sparkline/tpch-spark-druid/tpchData/target/scala-2.10/tpchdata-assembly-0.0.1.jar' is the location of the tpch-utils jar
