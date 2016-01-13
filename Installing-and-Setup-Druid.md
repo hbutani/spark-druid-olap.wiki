@@ -1,0 +1,1 @@
+As of this writing we used druid version 0.8.2
