@@ -20,7 +20,21 @@ flush privileges;
 ```
 
 ## Configuration Settings for Druid.
-For a dev. environment we used the following settings. For information on settings see the [druid production settings and configuration pages](http://druid.io/docs/0.8.2/configuration/index.html)
+The settings we use for a dev. environment are listed below. For information on settings see the [druid production settings and configuration pages](http://druid.io/docs/0.8.2/configuration/index.html)
+
+In addition we setup helper [start and stop](https://github.com/SparklineData/tpch-spark-druid/tree/master/druid/scripts) scripts. The sequence we use to start the Druid services is:
+
+```sh
+cd <druid_home>
+../zookeeper-3.4.6/bin/zkServer.sh stop
+../zookeeper-3.4.6/bin/zkCleanup.sh 
+../zookeeper-3.4.6/bin/zkServer.sh start
+./start-all.sh 
+```
+
+We have a top level folder named __druid__, underneath we have zookeeper installed and different versions of druid(for example druid-0.8.2)
+
+The script to stop all the services is `./stop-all.sh`
 
 ### Common
 ```sh
