@@ -1,4 +1,4 @@
-As of this writing we used (druid version 0.8.2)[http://druid.io/downloads.html]. 
+As of this writing we used [druid version 0.8.2](http://druid.io/downloads.html). 
 
 ## Setup MySQL
 Druid needs a Relational DB as a Metadata Storage. Here we describe how to setup Mysql. For other databases [see](http://druid.io/docs/latest/dependencies/metadata-storage.html)
