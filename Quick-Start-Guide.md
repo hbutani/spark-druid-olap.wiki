@@ -60,5 +60,41 @@ CREATE TEMPORARY TABLE orderLineItemPartSupplierBase(o_orderkey integer,
 """.stripMargin
 )
 
-// now create the orderLine
+// now create the orderLineItemPartSupplier DataFrame that links the raw data with the Druid Index
+sql("""
+CREATE TEMPORARY TABLE orderLineItemPartSupplier
+      USING org.sparklinedata.druid
+      OPTIONS (sourceDataframe "orderLineItemPartSupplierBase",
+      timeDimensionColumn "l_shipdate",
+      druidDatasource "tpch",
+      druidHost "localhost",
+      druidPort "8082",
+      columnMapping '{  "l_quantity" : "sum_l_quantity",  "ps_availqty" : "sum_ps_availqty",  "cn_name" : "c_nation",  "cr_name" : "c_region",   "sn_name" : "s_nation",  "sr_name" : "s_region" }     ',
+      functionalDependencies '[   {"col1" : "c_name", "col2" : "c_address", "type" : "1-1"},   {"col1" : "c_phone", "col2" : "c_address", "type" : "1-1"},   {"col1" : "c_name", "col2" : "c_mktsegment", "type" : "n-1"},   {"col1" : "c_name", "col2" : "c_comment", "type" : "1-1"},   {"col1" : "c_name", "col2" : "c_nation", "type" : "n-1"},   {"col1" : "c_nation", "col2" : "c_region", "type" : "n-1"} ]     ',
+      starSchema ' {   "factTable" : "orderLineItemPartSupplier",   "relations" : []  }     ')
+""".stripMargin
+)
 ```
+
+Now you can run queries against **orderLineItemPartSupplier** which will be rewritten to use the Druid Index. For example:
+```scala
+sql("""
+select l_returnflag as r, l_linestatus as ls, 
+  count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, avg(ps_availqty) as a  
+from orderLineItemPartSupplier 
+group by l_returnflag, l_linestatus 
+order by s, ls, r 
+limit 3""".stripMargin
+).show()
+``` 
+You can compare this query against the non rewritten query against the raw flattened table:
+```scala
+sql("""
+select l_returnflag as r, l_linestatus as ls, 
+  count(*), sum(l_extendedprice) as s, max(ps_supplycost) as m, avg(ps_availqty) as a  
+from orderLineItemPartSupplierBase
+group by l_returnflag, l_linestatus 
+order by s, ls, r 
+limit 3""".stripMargin
+).show()
+``` 
