@@ -1,3 +1,5 @@
+**_[Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide) has updated instructions on setting up an environment for TPCH flattened and star schema datasets. This page is still useful to get an idea of the high level flow and architecture._**
+
 Here we walk you through the _rewrite_ of a basic SQL aggregation query. The query is on the TPCH dataset. This is to give you a sense of the various components involved and the DDL required to link the _raw data_ with the _Druid Index_. 
 
 ## Setup
