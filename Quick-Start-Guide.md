@@ -9,7 +9,7 @@ We included a sample of the TPCH dataset scale1 in the [quickstart folder](https
 
 ### Index sample tpch dataset
 
-Follow the instructions [here](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service) to create the Druid Index for the flattened dataset. Copy and edit the [tpch_index_task.json.template](https://github.com/SparklineData/spark-druid-olap/blob/master/quickstart/tpch_index_task.json.template). You need to change the location of the **baseDir** in your configuration. 
+Follow the instructions [here](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) to create the Druid Index for the flattened dataset. Copy and edit the [tpch_index_task.json.template](https://github.com/SparklineData/spark-druid-olap/blob/master/quickstart/tpch_index_task.json.template). You need to change the location of the **baseDir** in your configuration. 
 
 ### Starting the spark-shell
 When starting the spark-shell, include the SparklineData packages and setup the **DruidPlanner**
@@ -99,7 +99,7 @@ limit 3""".stripMargin
 ).show()
 ``` 
 
-### Use Case 1: Star Schema Queries in the Spark Shell
+### Use Case 2: Star Schema Queries in the Spark Shell
 
 #### Setup the TPCH tables
 
