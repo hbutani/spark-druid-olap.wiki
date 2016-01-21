@@ -209,6 +209,8 @@ sql(s"""CREATE TEMPORARY TABLE lineitembase(l_orderkey integer,
 
 #### Setup the LineItem Sparkline Druid DataFrame
 This links the lineitembase DataFrame with the Druid Index and we also define the Star Schema(column relationships) details.
+The [Star Schema Definition](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema) page describes how to define a Star-Schema.
+
 ```scala
 sql("""
 CREATE TEMPORARY TABLE lineitem
