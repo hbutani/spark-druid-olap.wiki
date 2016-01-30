@@ -226,7 +226,7 @@ We have created an Index based on a star join of the ad fact data with the above
   }
 }
 
-
+```
 ## Creating the Indexed ad data frame using SparklineData 
 
 Once the data is indexed, start the druid services and the thrift server( see wiki pages for more details on setup and operations). 
