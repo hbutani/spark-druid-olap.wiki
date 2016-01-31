@@ -250,3 +250,11 @@ CREATE  TABLE adInd2
 This definition specified the Sourcedataframe - ad - that we created earlier and also specifies the star schema relationships between this fact table and the master tables we already created. 
 
 Now you are all set to query against this adInd2 data frame joining it to the master tables for sub second query responses. 
+
+#Key Benefits of the SparklineData Accelerator
+
+1. Leverages the high powered indexing mechanism of [Druid](http://druid.io/).
+2. Brings the power of Spark to the speed of OLAP Indexes making interactive BI on very large data sets possible.
+3. Uses SQL to query indexed data. This brings the best visualization options like Tableau to a very fast BI backend.
+4. Based on Apache Spark and Druid, both open source, removing the burden of yet another database.
+5. Plugs in easily to work on AWS, EMR or in house Hadoop clusters. 
