@@ -15,4 +15,20 @@ This project is aimed at two classes of users
 
 1. [Indexing](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) TPCH data as an example. 
 
-2. Sample Indexes for an Ad impression reporting example. 
+2. Sample Indexes for an [Ad Impression](https://github.com/SparklineData/spark-druid-olap/wiki/Ad-Impression-Demo) reporting example. 
+
+3. [Setting up Druid](https://github.com/SparklineData/spark-druid-olap/wiki/Installing-and-Setup-Druid) Druid.
+
+## Setting up the data
+
+1. [Sample ](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset) data set for TPCH.
+
+2. [Ad Impressions](https://github.com/SparklineData/spark-druid-olap/wiki/Ad-Impression-Demo) example 
+
+3. [Star schema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema). 
+
+##Querying data from Spark 
+
+1. [Setup thrift server](https://github.com/SparklineData/spark-druid-olap/wiki/Running-the-ThriftServer-with-Sparklinedata-components) connections so you can use Squirrel, Razor SQL, Zeppelin or Tableau against the datasets. 
+
+2. [Sample Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries).
