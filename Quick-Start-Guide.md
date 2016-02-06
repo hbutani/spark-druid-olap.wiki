@@ -2,7 +2,7 @@
 You can follow the instructions [here](https://github.com/SparklineData/spark-druid-olap/wiki/Installing-and-Setup-Druid)
 
 ### Download and unzip Spark
-[Download](http://spark.apache.org/downloads.html) a spark version. As of this writing, we have tested with spark-1.5.2
+[Download](http://spark.apache.org/downloads.html) a spark version. As of this writing, we have tested with **spark-1.5.2**
 
 ### The TPCH dataset
 We included a sample of the TPCH dataset scale1 in the [quickstart folder](https://github.com/SparklineData/spark-druid-olap/tree/master/quickstart). This is includes a sample of facts from the datascale1 dataset. Note the rows in the flattened dataset and the original lineitem table may not be the same; so don't use these datasets to compare result data values.
@@ -17,7 +17,7 @@ When starting the spark-shell, include the SparklineData packages and setup the 
 For example here is how you can start the spark-shell
 ```sh
 bin/spark-shell \
---packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2,SparklineData:spark-druid-olap:0.0.2
+--packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2,SparklineData:spark-druid-olap:0.0.3
 ```
 
 In the shell issue the following setup statements: these register the Sparklinedata datetime functions and also register the _Rewrite_ rules of the **Sparklinedata DruidPlanner** with the Spark SQLContext.
