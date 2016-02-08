@@ -11,13 +11,16 @@ We included a sample of the TPCH dataset scale1 in the [quickstart folder](https
 
 Follow the instructions [here](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) to create the Druid Index for the flattened dataset. Copy and edit the [tpch_index_task.json.template](https://github.com/SparklineData/spark-druid-olap/blob/master/quickstart/tpch_index_task.json.template). You need to change the location of the **baseDir** in your configuration. 
 
+### Download the Sparkline BI Accelerator jar
+The jar is available in the releases page, [[here][https://github.com/SparklineData/spark-druid-olap/releases]]
+
 ### Starting the spark-shell
 When starting the spark-shell, include the SparklineData packages and setup the **DruidPlanner**
 
 For example here is how you can start the spark-shell
 ```sh
 bin/spark-shell \
---packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2,SparklineData:spark-druid-olap:0.0.3
+--packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2 --jars <location of downloaded assembly jar>
 ```
 
 In the shell issue the following setup statements: these register the Sparklinedata datetime functions and also register the _Rewrite_ rules of the **Sparklinedata DruidPlanner** with the Spark SQLContext.
