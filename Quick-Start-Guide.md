@@ -12,7 +12,7 @@ We included a sample of the TPCH dataset scale1 in the [quickstart folder](https
 Follow the instructions [here](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) to create the Druid Index for the flattened dataset. Copy and edit the [tpch_index_task.json.template](https://github.com/SparklineData/spark-druid-olap/blob/master/quickstart/tpch_index_task.json.template). You need to change the location of the **baseDir** in your configuration. 
 
 ### Download the Sparkline BI Accelerator jar
-The jar is available in the releases page, [[here][https://github.com/SparklineData/spark-druid-olap/releases]]
+The jar is available in the releases page, [here](https://github.com/SparklineData/spark-druid-olap/releases)
 
 ### Starting the spark-shell
 When starting the spark-shell, include the SparklineData packages and setup the **DruidPlanner**
