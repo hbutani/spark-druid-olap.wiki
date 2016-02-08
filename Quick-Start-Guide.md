@@ -20,7 +20,8 @@ When starting the spark-shell, include the SparklineData packages and setup the 
 For example here is how you can start the spark-shell
 ```sh
 bin/spark-shell \
---packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2 --jars <location of downloaded assembly jar>
+--packages com.databricks:spark-csv_2.10:1.1.0,SparklineData:spark-datetime:0.0.2 \
+--jars <location of downloaded assembly jar>
 ```
 
 In the shell issue the following setup statements: these register the Sparklinedata datetime functions and also register the _Rewrite_ rules of the **Sparklinedata DruidPlanner** with the Spark SQLContext.
