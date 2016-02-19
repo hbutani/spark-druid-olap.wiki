@@ -8,10 +8,10 @@ This project is aimed at two classes of users
 ## Where to start. 
 
 1. [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
-2.  for EMR, Databricks and AMI
+2. [Sample Demos](http://sparklinedata.com/160-2/) for EMR, Databricks and AMI
 3. The [Druid](http://druid.io/) project 
 4. [Spark](http://spark.apache.org/)
-5. 
+
 ##Indexing 
 
 1. [Indexing](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) TPCH data as an example. 
