@@ -10,6 +10,10 @@ sbin/start-sparklinedatathriftserver.sh <location of the downloaded jar>
 ```sh
 sbin/start-sparklinedatathriftserver.sh ~/Downloads/spark-druid-olap-0.0.3.jar
 ```
+for yarn run
+```sh
+./start-sparklinedatathriftserver.sh ~/Downloads/spark-druid-olap-assembly-0.0.3.jar --master yarn
+```
 4. To stop the thriftserver issue:
 ```sh
 sbin/stop-sparklinedatathriftserver.sh 
