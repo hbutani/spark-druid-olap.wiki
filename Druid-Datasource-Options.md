@@ -14,3 +14,5 @@
 | zkDruidPath | Root Path in Zookeeper for Druid | /druid |
 | queryHistoricalServers | A Query Execution Optimization, which directly talks to Historical Servers and does a post aggregation across Historical outputs in Spark | false|
 |maxResultCardinality | If the result cardinality of a Query exceeeds this value then Query is not converted to a Druid Query. |
+|numSegmentsPerHistoricalQuery| The number of segments queries in 1 DruidQuery to a Historical Server. | Int.MaxInt |
+|zkQualifyDiscoveryNames|When connecting to a Druid 0.9 cluster, set this to true | false|
