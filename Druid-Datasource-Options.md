@@ -2,7 +2,8 @@
 | ------------- |:-------------:|:-------------:|
 | sourceDataframe      | The DataFrame with the raw data | (required) |
 | timeDimensionColumn      | The column that represents time in the Druid Index      | (required) |
-| druidDatasource | Zookeeper ensemble used by Druid servers      | (required) |
+| druidHost | Zookeeper ensemble used by Druid servers      | (required) |
+| druidDatasource | the name of the corresponding Datasource in Druid for this Spark Datasource     | (required) |
 | starSchema | The details of the StarSchema, see [Defining a StarSchema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema) for details | (required) |
 | columnMapping | mapping of names from the raw schema to Druid | none |
 | functionalDependencies | this for future use | none |
