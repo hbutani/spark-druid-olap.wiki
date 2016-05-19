@@ -42,6 +42,7 @@ Show which _Druid Segments_ of are served by which _Historical Server_(s)
 
 ** ~d$druidqueries~ view
 Shows details about the Druid Queries that were issued during Query Execution.
+Maintains a history of the last ~sparkline.queryhistory.maxsize~ queries. By default this value is ~500~.(Note this is not a Spark property, by a Java system property)
 
 |    col_name    | data_type  | comment  |
 |-
