@@ -5,4 +5,4 @@
 |spark.sparklinedata.druid.selectquery.pagesize|Num. of rows fetched on each invocation of Druid Select Query|10000|
 |spark.sparklinedata.druid.max.connections|Max. number of Http Connections to Druid Cluster(s)|100|
 |spark.sparklinedata.druid.max.connections.per.route|Max. number of Http Connections to each server in Druid Cluster|20|
-|spark.sparklinedata.druid.option.numSegmentsPerQuery| use this to override the numSegmentsPerQuery used on subsequent query executions|none|
+|spark.sparklinedata.druid.option.numSegmentsPerHistoricalQuery| use this to override the numSegmentsPerHistoricalQuery used on subsequent query executions|none|
