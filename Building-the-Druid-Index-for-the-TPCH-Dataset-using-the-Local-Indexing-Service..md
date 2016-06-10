@@ -1,4 +1,4 @@
-This assumes that you have setup Druid and have created the [Denormalized TPCH Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-TPCH-Flattened-Dataset).
+This assumes that you have setup Druid and have created the [Denormalized dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset)
 
 In the following we describe the procedure to use the [Druid Indexing Service](http://druid.io/docs/latest/configuration/indexing-service.html) in local mode. Use this procedure when indexing a small dataset in a dev. environment. For a production environment use the [HadoopDruidIndexer](http://druid.io/docs/latest/ingestion/batch-ingestion.html)
 
