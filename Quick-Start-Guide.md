@@ -39,7 +39,7 @@ Setup the Datasets in Spark:
 - you need to change the following to point to your folder for the **orderLineItemPartSupplierCustomer** flattened dataset.
 ```scala
 sql("""
-CREATE TEMPORARY TABLE orderLineItemPartSupplierBase(o_orderkey integer,
+CREATE TABLE orderLineItemPartSupplierBase(o_orderkey integer,
              o_custkey integer,
       o_orderstatus string, o_totalprice double, o_orderdate string, o_orderpriority string,
       o_clerk string,
@@ -66,7 +66,7 @@ CREATE TEMPORARY TABLE orderLineItemPartSupplierBase(o_orderkey integer,
 
 // now create the orderLineItemPartSupplier DataFrame that links the raw data with the Druid Index
 sql("""
-CREATE TEMPORARY TABLE orderLineItemPartSupplier
+CREATE TABLE orderLineItemPartSupplier
       USING org.sparklinedata.druid
       OPTIONS (sourceDataframe "orderLineItemPartSupplierBase",
       timeDimensionColumn "l_shipdate",
