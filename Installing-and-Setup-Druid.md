@@ -1,4 +1,4 @@
-As of this writing we used [druid version 0.8.2](http://druid.io/downloads.html). Download and unzip a version of Druid. You will also need [zookeeper](https://zookeeper.apache.org/) We are using version zookeeper-3.4.6.  We have a top level folder named __druid__, underneath we have zookeeper installed and different versions of druid(for example druid-0.8.2). Use this structure if you want to use the helper start/stop procedures listed in this page.
+As of this writing we used [druid version 0.9.0](http://druid.io/downloads.html). Download and unzip a version of Druid. You will also need [zookeeper](https://zookeeper.apache.org/) We are using version zookeeper-3.4.6.  We have a top level folder named __druid__, underneath we have zookeeper installed and different versions of druid(for example druid-0.8.2). Use this structure if you want to use the helper start/stop procedures listed in this page.
 
 ## Setup MySQL
 Druid needs a Relational DB as a Metadata Storage. Here we describe how to setup Mysql. For other databases [see](http://druid.io/docs/latest/dependencies/metadata-storage.html)
