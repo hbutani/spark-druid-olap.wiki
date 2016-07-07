@@ -4,6 +4,10 @@ You can follow the instructions [here](https://github.com/SparklineData/spark-dr
 ### Download and unzip Spark
 [Download](http://spark.apache.org/downloads.html) a spark version. As of this writing, we have tested with **spark-1.6.0**
 
+### Retail dataset
+
+This [demo](http://sparklinedata.com/160-2/) provides an ultra quick start but does not have the depth of scenarios and scale as the tpch dataset below. 
+
 ### The TPCH dataset
 We included a sample of the TPCH dataset scale1 in the [quickstart folder](https://github.com/SparklineData/spark-druid-olap/tree/master/quickstart). This is includes a sample of facts from the datascale1 dataset. Note the rows in the flattened dataset and the original lineitem table may not be the same; so don't use these datasets to compare result data values.
 
