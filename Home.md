@@ -8,7 +8,7 @@ This project is aimed at two classes of users
 ## Where to start. 
 
 1. [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
-2. [Sample Demos](http://sparklinedata.com/160-2/) for EMR, Databricks and AMI
+2. [Using Tableau with Sparkline](http://sparklinedata.com/160-2/)
 3. The [Druid](http://druid.io/) project 
 4. [Spark](http://spark.apache.org/)
 
@@ -16,17 +16,14 @@ This project is aimed at two classes of users
 
 1. [Indexing](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.) TPCH data as an example. 
 
-2. Sample Indexes for an [Ad Impression](https://github.com/SparklineData/spark-druid-olap/wiki/Ad-Impression-Demo) reporting example. 
-
-3. [Setting up Druid](https://github.com/SparklineData/spark-druid-olap/wiki/Installing-and-Setup-Druid) Druid.
+2. [Setting up Druid](https://github.com/SparklineData/spark-druid-olap/wiki/Installing-and-Setup-Druid) Druid.
 
 ## Setting up the data
 
 1. [Sample ](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset) data set for TPCH.
 
-2. [Ad Impressions](https://github.com/SparklineData/spark-druid-olap/wiki/Ad-Impression-Demo) example 
+2. [Demo with sample dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Using-Tableau-with-Sparkline) 
 
-3. [Star schema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema). 
 
 ##Querying data from Spark 
 
