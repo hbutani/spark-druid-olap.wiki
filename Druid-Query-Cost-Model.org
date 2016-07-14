@@ -180,7 +180,7 @@ costPerHistoricalWave = processingCostPerHist + histMergeCost + segmentOutputTra
 
 druidStageCost = numWaves * costPerHistoricalWave
 
- queryCost = druidStageCost + shuffleCost + sparkSchedulingCost + sparkAggCost
+queryCost = druidStageCost + shuffleCost + sparkSchedulingCost + sparkAggCost
 #+end_src
 
 - *Cost Algorithm*
