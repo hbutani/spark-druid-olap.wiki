@@ -34,7 +34,7 @@ to support the 'old style' plan choice where the user specifies the
 datasource options(see [Druid DataSource
 Options](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Datasource-Options)),
 though we strongly recommend using the Cost Model leaving the
-==spark.sparklinedata.druid.querycostmodel.enabled= flag to true. 
+=spark.sparklinedata.druid.querycostmodel.enabled= flag to true. 
 
 *Cost Factors*
 | Name                                                                           | Description                                                                            | Default Value |
