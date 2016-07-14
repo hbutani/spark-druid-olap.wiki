@@ -25,8 +25,8 @@ None of the options is optimal for all plans:
 
 ** Cost Model
 In order to make a Plan choice we have come up with a Cost Model
-which attempts to factor in the System Landscape, the column
-cardinalities and query characteristics. The cost model is on by
+which attempts to factor in the System Landscape, the Column
+Cardinalities and Query Characteristics. The cost model is on by
 default, but can be turned off; the system setting controlling this
 is =spark.sparklinedata.druid.querycostmodel.enabled=. We continue
 to support the 'old style' plan choice where the user specifies the
