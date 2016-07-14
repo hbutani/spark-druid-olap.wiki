@@ -193,6 +193,7 @@ queries the historical plan is not an option, so these queries are
 issued against the Broker.
 
 *Explain Druid Rewrite*
+
 Users can issue an 'explain druid rewrite' on any sql query to get
 the Druid Queries and the cost estimates for the different physical
 plan choices for each Druid Query. For example:
