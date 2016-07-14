@@ -20,13 +20,8 @@ segments per query.
 
 None of the options is optimal for all plans:
 - a query against the Broker can be expensive if a lot of output rows
-  have to be merged in the broker. For e.g. if we execute =select large_cardinality_dim, count(*) from table= as a broker query, large amounts of rows will be shipped from historicals to
-broker, and the broker may be overwhelmed with the processing required
-to merge a large number of values.
-- on the other hand for a query with very few output rows like =select
-  count(*) from table=  which only outputs one row, the cost of
-  performing a shuffle in Spark may dominate the druid queries phase
-  of the Plan.
+  have to be merged in the broker. For e.g. if we execute =select large_cardinality_dim, count(*) from table= as a broker query, large amounts of rows will be shipped from historicals to broker, and the broker may be overwhelmed with the processing required to merge a large number of values.
+- on the other hand for a query with very few output rows like =select count(*) from table=  which only outputs one row, the cost of performing a shuffle in Spark may dominate the druid queries phase of the Plan.
 
 ** Cost Model
 In order to make a Plan choice we have come up with a Cost Model
