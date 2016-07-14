@@ -30,6 +30,8 @@ The above query can be rewritten as
 >        where not(l_shipdate is null) having count(1) > 0) r2
 >        order by a, b, c, d
 
+
 More optimizations specific to OLAP queries will be added in the coming weeks. 
+
 
 We are also continuing to enhance our physical compiler. Improved Druid Queries, optimal Java Script Code Generation, and expression simplification are some of the enhancements included.
