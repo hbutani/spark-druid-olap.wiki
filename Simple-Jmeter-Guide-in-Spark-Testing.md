@@ -33,14 +33,20 @@ You need to remove it or the query won't work.  As for the query type in the con
 # 3. Test Plan    
     1.Thread Group(Set the concurrent users and loop count)
     2.JDBC Connection Configuration(Set the connection)
-    3.JDBC Request (put query in, the "varible name bound to the pool" should be equal to related jdbc    
-    4.connection configuration)
-    5.Listeners (Display of result) 
-    
-https://cwiki.apache.org/confluence/display/Hive/HiveServer2+Clients
-# 4. Running and Monitoring
-## 4.1 Tips
+    3.JDBC Request (put only one sql query in, the "varible name bound to the pool" should be equal to related    
+    jdbc connection configuration)
+    4.Listeners (Display of result) 
+Note: In one thread group, the requests are executed sequentially, So if you had queries for setting pool
+or database, please put them at first.    
+Reference of driver class and database url https://cwiki.apache.org/confluence/display/Hive/HiveServer2+Clients
+# 4.Tips in Running and Monitoring
+    1. Referring to the hidden part(1.3) to monitor the status of test plan.
+    2. Monitoring the Graph result in Sampler to see the details.
+   
 
-# 5. Result Analysis 
+# 5. Result Analysis(Listners) 
 ## 5.1 Overall Result
-## 5.2 Each Sampler(Request) Result__
+    Graph Result(number of samplers/requests executed,Throughput, average/median/last sampler execution time)
+    View Result in table/tree(details of each request)
+## 5.2 Each Sampler(Request) Result
+    Aggregate report/graph (for details(throughput, kb/s) of each kind of sampler)
