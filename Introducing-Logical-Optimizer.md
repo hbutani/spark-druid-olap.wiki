@@ -18,17 +18,17 @@ The following query is one such sample query:
 
 The above query can be rewritten as
 
-select a, b, mi c, ma d
-       from
-       (select c_name a, sum(l_quantity) b
-        from orderLineItemPartSupplier
-        where not (c_name='NA')
-        group by c_name)r1
-       join
-       (select min(l_quantity)mi, max(l_quantity) ma, count(1)
-       from orderLineItemPartSupplier
-       where not(l_shipdate is null) having count(1) > 0) r2
-       order by a, b, c, d
+> select a, b, mi c, ma d
+>        from
+>        (select c_name a, sum(l_quantity) b
+>         from orderLineItemPartSupplier
+>         where not (c_name='NA')
+>         group by c_name)r1
+>        join
+>        (select min(l_quantity)mi, max(l_quantity) ma, count(1)
+>        from orderLineItemPartSupplier
+>        where not(l_shipdate is null) having count(1) > 0) r2
+>        order by a, b, c, d
 
 More optimizations specific to OLAP queries will be added in the coming weeks. 
 
