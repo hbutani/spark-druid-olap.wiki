@@ -37,31 +37,33 @@ though we strongly recommend using the Cost Model leaving the
 =spark.sparklinedata.druid.querycostmodel.enabled= flag to true. 
 
 *Cost Factors*
-| Name                                                                           | Description                                                                            | Default Value |
+| Name(1)                                                                           | Description                                                                            | Default Value |
 |--------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+---------------|
-| spark.sparklinedata.druid.querycostmodel.enabled                               | flag that controls if decision to execute druid query on broker or                     |          true |
+| enabled                               | flag that controls if decision to execute druid query on broker or                     |          true |
 |                                                                                | historicals is based on the cost model; default is true. If false                      |               |
 |                                                                                | the decision is based on the 'queryHistoricalServers' and                              |               |
 |                                                                                | 'numSegmentsPerHistoricalQuery' datasource options.                                    |               |
-| spark.sparklinedata.druid.querycostmodel.histMergeCostFactor                   | cost of performing a segment agg. merge in druid                                       |           0.2 |
+| histMergeCostFactor                   | cost of performing a segment agg. merge in druid                                       |           0.2 |
 |                                                                                | historicals relative to spark shuffle cost                                             |               |
-| spark.sparklinedata.druid.querycostmodel.histSegsPerQueryLimit                 | the max. number of segments processed per historical query.                            |             3 |
-| spark.sparklinedata.druid.querycostmodel.queryintervalScalingForDistinctValues | The ndv estimate for a query interval uses this number. The ratio of                   |             3 |
+| histSegsPerQueryLimit                 | the max. number of segments processed per historical query.                            |             3 |
+| querycostmodel.queryintervalScalingForDistinctValues | The ndv estimate for a query interval uses this number. The ratio of                   |             3 |
 |                                                                                | the (query interval/index interval) is multiplied by this number.                      |               |
 |                                                                                | The ndv for a query is estimated as:                                                   |               |
 |                                                                                | 'log(this_value * min(10*interval_ratio,10)) * orig_ndv'. The reduction is logarithmic |               |
 |                                                                                | and this value applies further dampening factor on the reduction. At a default value   |               |
 |                                                                                | of '3' any interval ratio >= 0.33 will have no reduction in ndvs.                      |               |
-| spark.sparklinedata.druid.querycostmodel.historicalProcessingCost              | the cost per row of groupBy processing in historical servers                        |          0.25 |
+| historicalProcessingCost              | the cost per row of groupBy processing in historical servers                        |          0.25 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
-| spark.sparklinedata.druid.querycostmodel.historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
+| historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
-| spark.sparklinedata.druid.querycostmodel.historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
+| historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
-| spark.sparklinedata.druid.querycostmodel.sparkSchedulingCost                   | the cost of scheduling tasks in spark relative to the shuffle cost of 1 byte           |           1.0 |
-| spark.sparklinedata.druid.querycostmodel.sparkAggregatingCost                  | the cost per row to do aggregation in spark relative to the shuffle cost            |          0.15 |
-| spark.sparklinedata.druid.querycostmodel.druidOutputTransportCost              | the cost per row to transport druid output relative to the shuffle cost             |           0.4 |
+| sparkSchedulingCost                   | the cost of scheduling tasks in spark relative to the shuffle cost of 1 byte           |           1.0 |
+| sparkAggregatingCost                  | the cost per row to do aggregation in spark relative to the shuffle cost            |          0.15 |
+| druidOutputTransportCost              | the cost per row to transport druid output relative to the shuffle cost             |           0.4 |
 |                                                                                |                                                                                        |               |
+
+(1) All param names begin with =spark.sparklinedata.druid.querycostmodel.=
 
 We assume that the cost to shuffle 1 row in spark is 1. All other
 costs are relative(factors) of this cost. For example, by default we
