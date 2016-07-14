@@ -4,34 +4,30 @@ As part of this change we now push Group By below Join. Often OLAP queries would
 
 The following query is one such sample query:
 
-> select c_name a, sum(l_quantity) b, mi c, ma d
->        from
->        (select r1.c_name, r1.l_quantity, r2.mi, r2.ma
->         from orderLineItemPartSupplier r1
->        join
->        (select min(l_quantity)mi, max(l_quantity) ma, count(1)
->        from orderLineItemPartSupplier
->        where not(l_shipdate is null) having count(1) > 0) r2) r3
->        where not (c_name='NA')
->        group by c_name, mi, ma
->        order by a, b, c, d
-
+```sql
+select c_name a, sum(l_quantity) b, mi c, ma d
+from (select r1.c_name, r1.l_quantity, r2.mi, r2.ma
+      from orderLineItemPartSupplier r1
+      join (select min(l_quantity)mi, max(l_quantity) ma, count(1)
+            from orderLineItemPartSupplier
+            where not(l_shipdate is null) having count(1) > 0) r2
+      ) r3
+where not (c_name='NA')
+group by c_name, mi, ma
+order by a, b, c, d
+```
 The above query can be rewritten as
 
-> select a, b, mi c, ma d
->        from
->        (select c_name a, sum(l_quantity) b
->         from orderLineItemPartSupplier
->         where not (c_name='NA')
->         group by c_name)r1
->        join
->        (select min(l_quantity)mi, max(l_quantity) ma, count(1)
->        from orderLineItemPartSupplier
->        where not(l_shipdate is null) having count(1) > 0) r2
->        order by a, b, c, d
-
-
-More optimizations specific to OLAP queries will be added in the coming weeks. 
-
-
-We are also continuing to enhance our physical compiler. Improved Druid Queries, optimal Java Script Code Generation, and expression simplification are some of the enhancements included.
+```sql
+select a, b, mi c, ma d
+from (select c_name a, sum(l_quantity) b
+      from orderLineItemPartSupplier
+      where not (c_name='NA')
+      group by c_name) r1
+      join
+      (select min(l_quantity)mi, max(l_quantity) ma, count(1)
+       from orderLineItemPartSupplier
+       where not(l_shipdate is null) having count(1) > 0
+       ) r2
+order by a, b, c, d
+```
