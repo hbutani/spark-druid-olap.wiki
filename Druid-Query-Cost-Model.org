@@ -75,6 +75,7 @@ assume the cost to process a row in druid historicals is 0.25 of
 shuffle cost.
 
 *Estimate Query Output Size*
+
 We first estimate the cardinality without consider any time interval
 reduction.
 
@@ -127,7 +128,7 @@ the query interval and the total index interval respectively.
 |                                   |                                             |                                                        | 
 
 *Cost Calculations*
-- Common Calculations
+- *Common Calculations*
 #+begin_src example
 histProcessingCostPerRow is based on
 historicalTimeSeriesProcessingCostPerRowFactor or
@@ -150,7 +151,7 @@ def estimateNumWaves(numSegsPerQuery : Long) : Long =
    )
 #+end_src
 
-- Broker Cost
+- *Broker Cost*
 #+begin_src example
 numWaves = 1
 
@@ -161,7 +162,7 @@ segmentOutputTransportCost = queryOutputSizeEstimate * (druidOutputTransportCost
 queryCost = numWaves * processingCostPerHist + segmentOutputTransportCost + brokertMergeCost
 #+end_src
 
-- Historical Cost for a particular setting of numSegmentsPerQuery
+- *Historical Cost for a particular setting of numSegmentsPerQuery*
 #+begin_src example
 numWaves = estimateNumWaves(numSegsPerQuery)
 
@@ -186,7 +187,7 @@ druidStageCost = numWaves * costPerHistoricalWave
  queryCost = druidStageCost + shuffleCost + sparkSchedulingCost + sparkAggCost
 #+end_src
 
-- Cost Algorithm
+- *Cost Algorithm*
 The =spark.sparklinedata.druid.querycostmodel.histSegsPerQueryLimit=
 context parameter controls the limit of the 'numSegmentsPerQuery'
 parameter(default is 3). We estimate the broker cost and the
