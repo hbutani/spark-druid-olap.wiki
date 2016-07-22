@@ -43,20 +43,20 @@ though we strongly recommend using the Cost Model leaving the
 |                                                                                | historicals is based on the cost model; default is true. If false                      |               |
 |                                                                                | the decision is based on the 'queryHistoricalServers' and                              |               |
 |                                                                                | 'numSegmentsPerHistoricalQuery' datasource options.                                    |               |
-| histMergeCostFactor                   | cost of performing a segment agg. merge in druid                                       |           0.2 |
+| histMergeCostFactor                   | cost of performing a segment agg. merge in druid                                       |           0.07 |
 |                                                                                | historicals relative to spark shuffle cost                                             |               |
-| histSegsPerQueryLimit                 | the max. number of segments processed per historical query.                            |             3 |
+| histSegsPerQueryLimit                 | the max. number of segments processed per historical query.                            |             5 |
 |queryintervalScalingForDistinctValues | The ndv estimate for a query interval uses this number. The ratio of                   |             3 |
 |                                                                                | the (query interval/index interval) is multiplied by this number.                      |               |
 |                                                                                | The ndv for a query is estimated as:                                                   |               |
 |                                                                                | 'log(this_value * min(10*interval_ratio,10)) * orig_ndv'. The reduction is logarithmic |               |
 |                                                                                | and this value applies further dampening factor on the reduction. At a default value   |               |
 |                                                                                | of '3' any interval ratio >= 0.33 will have no reduction in ndvs.                      |               |
-| historicalProcessingCost              | the cost per row of groupBy processing in historical servers                        |          0.25 |
+| historicalProcessingCost              | the cost per row of groupBy processing in historical servers                        |          0.1 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
 | historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
-| historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.1 |
+| historicalTimeSeriesProcessingCost    | the cost per row of timeseries processing in historical servers                     |           0.07 |
 |                                                                                | relative to spark shuffle cost                                                         |               |
 | sparkSchedulingCost                   | the cost of scheduling tasks in spark relative to the shuffle cost of 1 byte           |           1.0 |
 | sparkAggregatingCost                  | the cost per row to do aggregation in spark relative to the shuffle cost            |          0.15 |
