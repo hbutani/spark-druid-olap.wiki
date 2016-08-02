@@ -2,4 +2,5 @@
 - [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
 - [User Guide](https://github.com/SparklineData/spark-druid-olap/wiki/User-Guide)
 - [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
+  - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
 - [Releases](https://github.com/SparklineData/spark-druid-olap/wiki/Releases)
