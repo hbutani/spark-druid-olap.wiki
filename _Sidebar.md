@@ -1,5 +1,6 @@
 - [Overview](https://github.com/SparklineData/spark-druid-olap/wiki/Overview)
 - [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
+  -[Build TPCH Index for Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.)
 - [User Guide](https://github.com/SparklineData/spark-druid-olap/wiki/User-Guide)
 - [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
   - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
