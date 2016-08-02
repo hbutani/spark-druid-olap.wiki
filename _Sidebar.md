@@ -7,7 +7,7 @@
   - [Druid Datasource Options](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Datasource-Options)
   - [How to debug a Query Plan?](https://github.com/SparklineData/spark-druid-olap/wiki/How-to-debug-a-Query-Plan%3F)
 - [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
-  -[Query Execution Modes (Broker vs Historical)](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Execution-Modes-(Broker-vs-Historical))
+  - [Query Execution Modes (Broker vs Historical)](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Execution-Modes-(Broker-vs-Historical))
   - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
   - [Introducing Logical Optimizer](https://github.com/SparklineData/spark-druid-olap/wiki/Introducing-Logical-Optimizer)
   - [Druid Query Cost Model](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Query-Cost-Model)
