@@ -1,4 +1,3 @@
-- [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
   - [Query Plan Transformations and Optimizations](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Plan-Transformations-and-Optimizations)
   - [Introducing Logical Optimizer](https://github.com/SparklineData/spark-druid-olap/wiki/Introducing-Logical-Optimizer)
   - [Druid Query Cost Model](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Query-Cost-Model)
