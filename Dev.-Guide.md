@@ -1,1 +1,7 @@
-tbd
+- [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
+  - [Query Plan Transformations and Optimizations](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Plan-Transformations-and-Optimizations)
+  - [Introducing Logical Optimizer](https://github.com/SparklineData/spark-druid-olap/wiki/Introducing-Logical-Optimizer)
+  - [Druid Query Cost Model](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Query-Cost-Model)
+  - [JavaScript Code Generator: Pushing down complex GB](https://github.com/SparklineData/spark-druid-olap/wiki/JavaScript-Code-Generator:-Pushing-down-complex-GB)
+  - [Query Execution Modes (Broker vs Historical)](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Execution-Modes-(Broker-vs-Historical))
+  - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
