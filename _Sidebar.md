@@ -1,2 +1,3 @@
 - [Overview](https://github.com/SparklineData/spark-druid-olap/wiki/Overview)
 - [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
+- [User Guide](https://github.com/SparklineData/spark-druid-olap/wiki/User-Guide)
