@@ -35,7 +35,7 @@
 - [Execute any Druid Query](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQL-extensions)
 - [Explain Druid Query Rewrite](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Query-Cost-Model#explain-druid-rewrite)
 - Introduce the [Cluster SpinUp Tool](https://github.com/SparklineData/spark-druid-olap/wiki/Cluster-Spinup-Tool)
-- Revamp Wiki, move publishing in mvn central.
+- Revamp Wiki, move publishing to mvn central.
 
 
 
