@@ -1,4 +1,4 @@
-These are against the denormalized(flattened) TPCH sales star schema as described in the [Simple Example](https://github.com/SparklineData/spark-druid-olap/wiki/Simple-Example)
+These are against the denormalized(flattened) TPCH sales star schema as described in the [[Quick Start Guide]] page.
 
 Example List:
 
