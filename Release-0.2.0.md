@@ -1,6 +1,6 @@
 **Released July 28th, 2016**
 
-**Maven*
+**Maven**
 ```xml
 <dependency>
     <groupId>com.sparklinedata</groupId>
