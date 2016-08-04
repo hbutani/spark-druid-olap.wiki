@@ -1,6 +1,6 @@
 **Released June 2, 2016**
 
-1. [Release 0.1](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.1.0) is here
+1. [Release 0.1.0](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.1.0) is here
     * Several new features introduced.
         * Connect directly to historical servers for optimized queries 
         * Push down of calculated fields, date functions and many more to Druid.
