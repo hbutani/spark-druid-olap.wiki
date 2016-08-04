@@ -22,3 +22,6 @@
 - [TPCH Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/TPCHBenchmark)
   - [Generating Denormalized TPCH Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset)
   - [Build TPCH Index for Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.)
+- Releases
+  - [[Release 0.1.0]]
+  - [[Release 0.2.0]]
