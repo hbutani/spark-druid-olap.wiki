@@ -17,11 +17,10 @@
   - [JavaScript Code Generator: Pushing down complex GB](https://github.com/SparklineData/spark-druid-olap/wiki/JavaScript-Code-Generator:-Pushing-down-complex-GB)
   - [Query Execution Modes (Broker vs Historical)](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Execution-Modes-(Broker-vs-Historical))
   - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
-- [Releases](https://github.com/SparklineData/spark-druid-olap/wiki/Releases)
+- Releases
+  - [[Release 0.1.0]]
+  - [[Release 0.2.0]]
 - [Cluster Spinup Tool](https://github.com/SparklineData/spark-druid-olap/wiki/Cluster-Spinup-Tool)
 - [TPCH Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/TPCHBenchmark)
   - [Generating Denormalized TPCH Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset)
   - [Build TPCH Index for Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/Building-the-Druid-Index-for-the-TPCH-Dataset-using-the-Local-Indexing-Service.)
-- Releases
-  - [[Release 0.1.0]]
-  - [[Release 0.2.0]]
