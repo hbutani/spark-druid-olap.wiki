@@ -21,6 +21,7 @@
 - Releases
   - [[Release 0.1.0]]
   - [[Release 0.2.0]]
+  - [[Release 0.2.1]]
 - [Cluster Spinup Tool](https://github.com/SparklineData/spark-druid-olap/wiki/Cluster-Spinup-Tool)
 - [TPCH Benchmark](https://github.com/SparklineData/spark-druid-olap/wiki/TPCHBenchmark)
   - [Generating Denormalized TPCH Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Generating-Denormalized-TPCH-Dataset)
