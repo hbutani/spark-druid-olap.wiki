@@ -18,6 +18,8 @@
   - [JavaScript Code Generator: Pushing down complex GB](https://github.com/SparklineData/spark-druid-olap/wiki/JavaScript-Code-Generator:-Pushing-down-complex-GB)
   - [Query Execution Modes (Broker vs Historical)](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Execution-Modes-(Broker-vs-Historical))
   - [Bridging Druid Results into the Spark Data pipeline](https://github.com/SparklineData/spark-druid-olap/wiki/Bridging-Druid-Results-into-the-Spark-Data-pipeline)
+- Reference Architectures
+  - [Accelerating existing SQL Datasets](https://github.com/SparklineData/spark-druid-olap/wiki/Reference-Architecture-for-Accelerating-existing-SQL-Datasets)
 - Releases
   - [[Release 0.1.0]]
   - [[Release 0.2.0]]
