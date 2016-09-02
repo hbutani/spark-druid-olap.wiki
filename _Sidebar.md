@@ -2,6 +2,7 @@
 - [Quick Start](https://github.com/SparklineData/spark-druid-olap/wiki/Quick-Start-Guide)
   - [Installing and Setup Druid](https://github.com/SparklineData/spark-druid-olap/wiki/Installing-and-Setup-Druid)
 - [User Guide](https://github.com/SparklineData/spark-druid-olap/wiki/User-Guide)
+   - [Defining a DataSource on a Flattened Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a Druid-DataSource-on-a-Flattened-Dataset)
   - [Defining a Star Schema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema)
   - [Druid Datasource Options](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Datasource-Options)
   - [Sparkline SQLContext Options](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQLContext-Options)
