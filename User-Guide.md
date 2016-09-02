@@ -1,3 +1,4 @@
+  - [Defining a DataSource on a Flattened Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a Druid-DataSource-on-a-Flattened-Dataset)
   - [Defining a Star Schema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema)
   - [Druid Datasource Options](https://github.com/SparklineData/spark-druid-olap/wiki/Druid-Datasource-Options)
   - [Sparkline SQLContext Options](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQLContext-Options)
