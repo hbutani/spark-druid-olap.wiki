@@ -14,7 +14,7 @@
 - [Source Code](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.3.0)
 
 **ChangeLog**
-- [Changes](https://github.com/SparklineData/spark-druid-olap/compare/0.2.0...653f78cf67081142c7b24e3763ee08f6d01948fb)
+- [Changes](https://github.com/SparklineData/spark-druid-olap/compare/0.2.1...0.3.0)
 
 **Feature/Bug Fixes**
 - search queries must go to historicals
