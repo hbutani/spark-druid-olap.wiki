@@ -10,7 +10,7 @@
 ```
 
 **Downloads**
-- [Sparkline Accelerator jar](https://mvnrepository.com/artifact/com.sparklinedata/spl-accelerator_2.10/0.3.0)
+- [Sparkline Accelerator jar](http://search.maven.org/remotecontent?filepath=com/sparklinedata/spl-accelerator_2.10/0.3.0/spl-accelerator_2.10-0.3.0-assembly.jar)
 - [Source Code](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.3.0)
 
 **ChangeLog**
