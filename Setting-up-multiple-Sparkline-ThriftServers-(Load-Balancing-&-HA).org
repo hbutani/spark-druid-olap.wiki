@@ -18,5 +18,5 @@ jdbc:hive2://<zookeeper_ensemble>/<db>;serviceDiscoveryMode=zooKeeper; zooKeeper
 
 Example: jdbc:hive2://localhost:2181/default;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2
 
-Each thrift Server will register itself with Zookeeper when it comes up & removes it self when it goes down.
-Client specifies ZooKeeper address & HS2 name space; client then gets redirected to one of the available HS2 servers. ZooKeeper load balances client connections in round robin fashion. Note there is no transparent failover for active sessions in case ThriftServer goes down.
+Each thrift Server will register itself with Zookeeper when it comes up & will remove it self when it goes down.
+Client specifies ZooKeeper address & hive.server2.zookeeper.namespace; client then gets redirected to one of the available thrift servers. ZooKeeper load balances client connections in round robin fashion. Note, there is no transparent failover for active sessions in case ThriftServer goes down.
