@@ -1,7 +1,7 @@
 To handle multiple concurrent client connections, often it is necessary to setup more than one Sparkline Thrift Server.Client application can be made agnostic of multiple servers using Dynamic Service Discovery feature of SparklineThrift Server. This feature is similar to HiveServer2 Dynamic Service Discovery; refer to following link for more details.
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.3.4/bk_hadoop-ha/content/ha-hs2-service-discovery.html
 
-Follow following steps to enable Dynamic Service Discovery/LB/HA 
+Follow the steps below to enable Dynamic Service Discovery/LB/HA 
 
 1. Install Spark & Sparkline Accelerator Jar on all the machines.
 
