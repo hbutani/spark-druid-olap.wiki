@@ -14,7 +14,6 @@ hive.zookeeper.quorum="localhost:8080” (ZooKeeper host:port ‘,’ separated 
 3. Bring up Sparkline Thrift Server
 
 4. Change client connection URL to point to ZooKeeper
-Connection URL:
 jdbc:hive2://<zookeeper_ensemble>/<db>;serviceDiscoveryMode=zooKeeper; zooKeeperNamespace=<hiveserver2_namespace>
 
 Example: jdbc:hive2://localhost:2181/default;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2
