@@ -8,7 +8,7 @@
   - [Sparkline SQLContext Options](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQLContext-Options)
   - [How to debug a Query Plan?](https://github.com/SparklineData/spark-druid-olap/wiki/How-to-debug-a-Query-Plan%3F)
   - [Running the ThriftServer with Sparklinedata components](https://github.com/SparklineData/spark-druid-olap/wiki/Running-the-ThriftServer-with-Sparklinedata-components)
-  - [Setting up multiple Sparkline ThriftServers - Load Balancing & HA] (https://github.com/SparklineData/spark-druid-olap/wiki/Setting-up-multiple-Sparkline-ThriftServer---Load-Balancing-&-HA)
+  - [Setting up multiple Sparkline ThriftServers - Load Balancing & HA] (https://github.com/SparklineData/spark-druid-olap/wiki/Setting-up-multiple-Sparkline-ThriftServers-(Load-Balancing-&-HA))
   - [Using Tableau with Sparkline](https://github.com/SparklineData/spark-druid-olap/wiki/Using-Tableau-with-Sparkline)
   - [Sample Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries)
   - [Runtime Views](https://github.com/SparklineData/spark-druid-olap/wiki/Runtime-Views)
