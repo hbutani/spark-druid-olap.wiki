@@ -8,3 +8,4 @@
   - [Sample Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries)
   - [Runtime Views](https://github.com/SparklineData/spark-druid-olap/wiki/Runtime-Views)
   - [Sparkline SQL extensions](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQL-extensions)
+  - [Sparkline Pluggable Modules](https://github.com/SparklineData/spark-druid-olap/wiki/SparklineData-Modules)
