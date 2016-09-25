@@ -13,6 +13,7 @@
   - [Sample Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries)
   - [Runtime Views](https://github.com/SparklineData/spark-druid-olap/wiki/Runtime-Views)
   - [Sparkline SQL extensions](https://github.com/SparklineData/spark-druid-olap/wiki/Sparkline-SQL-extensions)
+  - [Sparkline Pluggable Modules](https://github.com/SparklineData/spark-druid-olap/wiki/SparklineData-Modules)
 - [Dev. Guide](https://github.com/SparklineData/spark-druid-olap/wiki/Dev.-Guide)
   - [Query Plan Transformations and Optimizations](https://github.com/SparklineData/spark-druid-olap/wiki/Query-Plan-Transformations-and-Optimizations)
   - [Introducing Logical Optimizer](https://github.com/SparklineData/spark-druid-olap/wiki/Introducing-Logical-Optimizer)
