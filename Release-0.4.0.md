@@ -7,10 +7,17 @@
   <artifactId>spl-accel_2.10</artifactId>
   <version>0.4.0</version>
 </dependency>
+
+<dependency>
+  <groupId>com.sparklinedata</groupId>
+  <artifactId>spl-accel-onesixone_2.10</artifactId>
+  <version>0.4.0</version>
+</dependency>
 ```
 
 **Downloads**
 - [Sparkline Accelerator Spark 1.6.2 jar](https://repo1.maven.org/maven2/com/sparklinedata/spl-accel_2.10/0.4.0/spl-accel_2.10-0.4.0.jar)
+- [Sparkline Accelerator Spark 1.6.1 jar](https://repo1.maven.org/maven2/com/sparklinedata/spl-accel-onesixone_2.10/0.4.0/spl-accel-onesixone_2.10-0.4.0.jar)
 - [Source Code](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.4.0)
 
 **ChangeLog**
