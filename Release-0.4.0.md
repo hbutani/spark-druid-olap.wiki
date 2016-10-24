@@ -7,7 +7,9 @@
   <artifactId>spl-accel_2.10</artifactId>
   <version>0.4.0</version>
 </dependency>
-
+```
+or
+```xml
 <dependency>
   <groupId>com.sparklinedata</groupId>
   <artifactId>spl-accel-onesixone_2.10</artifactId>
