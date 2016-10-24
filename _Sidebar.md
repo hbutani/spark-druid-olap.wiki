@@ -26,6 +26,7 @@
 - Reference Architectures
   - [Accelerating existing SQL Datasets](https://github.com/SparklineData/spark-druid-olap/wiki/Reference-Architecture-for-Accelerating-existing-SQL-Datasets)
 - Releases
+  - [[Release 0.4.0]]
   - [[Release 0.3.0]]
   - [[Release 0.2.1]]
   - [[Release 0.2.0]]
