@@ -67,18 +67,24 @@ dimension ps_comment is nullable nullvalue ""
 Columns that represent Date/Timestamp(for example: l_shipdate, o_orderdate) are stored in the index in the ISO 8061 DateTime Format. One of these columns can be identified as the fact row's timestamp column. As part of defining these columns you can specify the format of the Date/Timestamp column if the source column is stored as String; the string value is parsed and converted to an ISO DateTime String before being added to the Index. For example:
 
 ```sql 
--- l_shipdate is stored as "yyyy-MM-dd", it is the row's timestamp and 
---    if null store "1992-01-01T00:00:00.000" in the index.
+-- l_shipdate is indexed as a timestamp value, it is stored as "yyyy-MM-dd" in the input row, 
+-- and it is the row's timestamp; if the input value is null, store "1992-01-01T00:00:00.000" in the index.
 timestamp dimension l_shipdate spark timestampformat "yyyy-MM-dd"
                  is index timestamp
                  is nullable nullvalue "1992-01-01T00:00:00.000"
--- o_orderdate is a timestamp column, if it is a string in the source, it will be parsed a
-      timestamp dimension o_orderdate
-      timestamp dimension l_commitdate
-          is nullable nullvalue "1992-01-01T00:00:00.000"
-      timestamp dimension l_receiptdate
-          is not nullable
+
+-- o_orderdate is indexed as a timestamp value, if it is a string in the source, 
+-- it will be parsed as a timestamp using spark's native date/timestamp format logic.
+timestamp dimension o_orderdate
+
+-- o_orderdate is indexed as a timestamp value, any null values are indexed as "1992-01-01T00:00:00.000"
+timestamp dimension l_commitdate
+      is nullable nullvalue "1992-01-01T00:00:00.000"
+
+-- l_receiptdate is indexed as a timestamp value, rows with null values are either ignored, or throw an error.     
+timestamp dimension l_receiptdate is not nullable
 ```
+
 **** Metrics
 *** Populating an OLAP Index
 
