@@ -54,7 +54,8 @@ create olap index tpch_flat_index on orderLineItemPartSupplierBase
 *** Specifying details of Dimensions and Metrics
 
 **** Dimensions
-For Dimension columns you can specify if they contain /null values/ and if yes how should they be mapped to values in the index. By default dimension columns are controlled by the *defaultNullBehavior* and *defaultNullValue* Options. By default these are set to =true= and =""=(empty string)  *TODO: add this to Format Options*
+For Dimension columns you can specify if they contain /null values/ and if yes how should they be mapped to values in the index. By default dimension columns are controlled by the *defaultNullBehavior* and *defaultNullValue* Options. By default these are set to =true= and =""= (empty string)  *TODO: add this to Format Options*
+
 You can use the =dimension= clause to specify behavior on a per column basis. For example:
 ```sql
 -- not null dimension, if nulls are encountered this row will be rejected or an error is thrown
@@ -64,8 +65,9 @@ dimension p_name is not nullable
 dimension ps_comment is nullable nullvalue ""
 ```
 **** Timestamp Dimensions
-Columns that represent Date/Timestamp(for example: l_shipdate, o_orderdate) are stored in the index in the ISO 8061 DateTime Format. One of these columns can be identified as the fact row's timestamp column. As part of defining these columns you can specify the format of the Date/Timestamp column if the source column is stored as String; the string value is parsed and converted to an ISO DateTime String before being added to the Index. For example:
+Columns that represent Date/Timestamp(for example: l_shipdate, o_orderdate) are stored in the index in the ISO 8061 DateTime Format. One of these columns can be identified as the fact row's timestamp column. As part of defining these columns you can specify the format of the Date/Timestamp column if the source column is stored as String; the string value is parsed and converted to an ISO DateTime String before being added to the Index. 
 
+For example:
 ```sql 
 -- l_shipdate is indexed as a timestamp value, it is stored as "yyyy-MM-dd" in the input row, 
 -- and it is the row's timestamp; if the input value is null, store "1992-01-01T00:00:00.000" in the index.
