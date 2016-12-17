@@ -1,0 +1,6 @@
+Things to cover
+- based n Druid
+- Regular Dimensions, Timestamp, Spatial Dimensions
+- Metrics
+- But partitioning is arbitrary
+- Query processing has same capability as Druid Historicals. Segment Cache area.
