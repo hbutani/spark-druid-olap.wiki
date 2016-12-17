@@ -1,0 +1,56 @@
+We now provide an **OLAP FileFormat**, that can be used to create an OLAP Index on a **Star Schema**. The Index can contain any subset of the Dimensions and Metrics of the Star Schema, it can be partitioned by any column(s), dimensions maybe regular scalar values or spatial coordinates, and for metrics we support count, min, max, sum, hll aggregates and also arbitrary expressions using javascript. //Currently the index format is based on the Druid Smoosh file format// and hence there is a close relation to the features provided by Druid Indexing; but please note we don't guarantee a one-to-one mapping of features to Druid Indexing, we expect the behavior/features to diverge as our implementation evolves.
+
+** Creating an OLAP Index
+Use the //Create Olap Index// SQL command to define an OLAP Index on a [[Defining-a-Star-Schema][Star Schema]]. Here is an example:
+
+- assume we have a ==tpch_flat== flattened table defined on the tpch dataset.
+- so the Star Schema comprises of only 1 table that has all the dimensions and metrics.
+
+```sql
+CREATE TABLE if not exists tpch_flat(o_orderkey integer, o_custkey integer,
+      o_orderstatus string, o_totalprice double, o_orderdate string, o_orderpriority string,
+      o_clerk string, o_shippriority integer, o_comment string, l_partkey integer, l_suppkey integer,
+      l_linenumber integer, l_quantity double, l_extendedprice double, l_discount double, l_tax double,
+      l_returnflag string, l_linestatus string, l_shipdate string, l_commitdate string, l_receiptdate string,
+      l_shipinstruct string, l_shipmode string, l_comment string, order_year string, ps_partkey integer,
+      ps_suppkey integer, ps_availqty integer, ps_supplycost double, ps_comment string, s_name string, s_address string,
+      s_phone string, s_acctbal double, s_comment string, s_nation string, s_region string, p_name string,
+      p_mfgr string, p_brand string, p_type string, p_size integer, p_container string,
+      p_retailprice double, p_comment string, c_name string , c_address string , c_phone string , c_acctbal double ,
+      c_mktsegment string , c_comment string , c_nation string , c_region string)
+      USING com.databricks.spark.csv
+      OPTIONS (path "src/test/resources/tpch/datascale1/orderLineItemPartSupplierCustomer.small",
+      header "false", delimiter "|");
+
+-- creating the olap index
+create olap index tpch_flat_index on orderLineItemPartSupplierBase
+      dimension p_name is not nullable
+      dimension ps_comment is nullable nullvalue ""
+      timestamp dimension l_shipdate spark timestampformat "yyyy-MM-dd"
+                 is index timestamp
+                 is nullable nullvalue "1992-01-01T00:00:00.000"
+      timestamp dimension o_orderdate
+      timestamp dimension l_commitdate
+          is nullable nullvalue "1992-01-01T00:00:00.000"
+      timestamp dimension l_receiptdate
+          is not nullable
+      metric o_totalprice aggregator doubleSum
+      dimensions "o_orderkey,o_custkey,o_orderstatus,o_orderpriority,o_clerk,o_shippriority,o_comment,l_partkey,l_suppkey,l_linenumber,l_returnflag,l_linestatus,l_shipinstruct,l_shipmode,l_comment,order_year,ps_partkey,ps_suppkey,s_name,s_address,s_phone,s_comment,s_nation,s_region,p_mfgr,p_brand,p_type,p_container,p_comment,c_name,c_address,c_phone,c_acctbal,c_mktsegment,c_comment,c_nation,c_region"
+      metrics "l_quantity,l_extendedprice,l_discount,l_tax,ps_availqty,ps_supplycost,s_acctbal,p_size,p_retailprice"
+      OPTIONS (
+        path "src/test/resources/spmd/tpch_flat"
+      )
+```
+
+- The OLAP Index is defined on the //Fact Table// of a StarSchema. So you specify an index name and state that you are creating it on a facttable: ==create olap index tpch_flat_index on orderLineItemPartSupplierBase==
+- You must describe all the dimensions and metrics of the StarSchema and their details. 
+- The **dimensions** clause is a shortcut way of listing dimensions; this is a comma separated list of column names that will be treated as dimensions, they behavior(like nullable, null value) is set to the default.
+- The **metrics** clause is a shortcut way of listing metrics; this is a comma separated list of column names that will be treated as metrics, they behavior(like nullable, null value, aggregator) is set to the default.
+- the **dimension**, **timestamp dimension**, and **metric** clauses can be used to specify details about a single dimension or metric.
+- Other OLAP Index options can be specified as key-value entries in the **OPTIONS**list, just like any other Spark DataSource. Details of available Options are described in the [[OLAP-Index-FileFormat][OLAP Index FileFormat]] page.
+
+*** Specifying details of Dimensions and Metrics
+
+**** Dimensions
+**** Timestamp Dimensions
+**** Metrics
