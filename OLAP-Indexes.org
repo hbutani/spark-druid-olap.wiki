@@ -1,9 +1,11 @@
-We now provide an **OLAP FileFormat**, that can be used to create an OLAP Index on a **Star Schema**. The Index can contain any subset of the Dimensions and Metrics of the Star Schema, it can be partitioned by any column(s), dimensions maybe regular scalar values or spatial coordinates, and for metrics we support count, min, max, sum, hll aggregates and also arbitrary expressions using javascript. //Currently the index format is based on the Druid Smoosh file format// and hence there is a close relation to the features provided by Druid Indexing; but please note we don't guarantee a one-to-one mapping of features to Druid Indexing, we expect the behavior/features to diverge as our implementation evolves.
+We now provide an *OLAP FileFormat*, that can be used to create an OLAP Index on a *Star Schema*. The Index can contain any subset of the Dimensions and Metrics of the Star Schema, it can be partitioned by any column(s), dimensions maybe regular scalar values or spatial coordinates, and for metrics we support count, min, max, sum, hll aggregates and also arbitrary expressions using javascript. 
+
+/Currently the index format is based on the Druid Smoosh file format/ and hence there is a close relation to the features provided by Druid Indexing; but please note we don't guarantee a one-to-one mapping of features to Druid Indexing, we expect the behavior/features to diverge as our implementation evolves.
 
 ** Creating an OLAP Index
-Use the //Create Olap Index// SQL command to define an OLAP Index on a [[Defining-a-Star-Schema][Star Schema]]. Here is an example:
+Use the /Create Olap Index/ SQL command to define an OLAP Index on a [[Defining-a-Star-Schema][Star Schema]]. Here is an example:
 
-- assume we have a ==tpch_flat== flattened table defined on the tpch dataset.
+- assume we have a =tpch_flat= flattened table defined on the tpch dataset.
 - so the Star Schema comprises of only 1 table that has all the dimensions and metrics.
 
 ```sql
@@ -42,17 +44,41 @@ create olap index tpch_flat_index on orderLineItemPartSupplierBase
       )
 ```
 
-- The OLAP Index is defined on the //Fact Table// of a StarSchema. So you specify an index name and state that you are creating it on a factable: ==create olap index tpch_flat_index on orderLineItemPartSupplierBase==
+- The OLAP Index is defined on the /Fact Table/ of a StarSchema. So you specify an index name and state that you are creating it on a factable: =create olap index tpch_flat_index on orderLineItemPartSupplierBase=
 - You must describe all the dimensions and metrics of the StarSchema and their details. 
-- The **dimensions** clause is a shortcut way of listing dimensions; this is a comma separated list of column names that will be treated as dimensions, they behavior(like nullable, null value) is set to the default.
-- The **metrics** clause is a shortcut way of listing metrics; this is a comma separated list of column names that will be treated as metrics, they behavior(like nullable, null value, aggregator) is set to the default.
-- the **dimension**, **timestamp dimension**, and **metric** clauses can be used to specify details about a single dimension or metric.
-- Other OLAP Index options can be specified as key-value entries in the **OPTIONS**list, just like any other Spark DataSource. Details of available Options are described in the [[OLAP-Index-FileFormat][OLAP Index FileFormat]] page.
+- The *dimensions* clause is a shortcut way of listing dimensions; this is a comma separated list of column names that will be treated as dimensions, they behavior(like nullable, null value) is set to the default.
+- The *metrics* clause is a shortcut way of listing metrics; this is a comma separated list of column names that will be treated as metrics, they behavior(like nullable, null value, aggregator) is set to the default.
+- the *dimension*, *timestamp dimension*, and *metric* clauses can be used to specify details about a single dimension or metric.
+- Other OLAP Index options can be specified as key-value entries in the *OPTIONS* list, just like any other Spark DataSource. Details of available Options are described in the [[OLAP-Index-FileFormat][OLAP Index FileFormat]] page.
 
 *** Specifying details of Dimensions and Metrics
 
 **** Dimensions
+For Dimension columns you can specify if they contain /null values/ and if yes how should they be mapped to values in the index. By default dimension columns are controlled by the *defaultNullBehavior* and *defaultNullValue* Options. By default these are set to =true= and =""=(empty string)  *TODO: add this to Format Options*
+You can use the =dimension= clause to specify behavior on a per column basis. For example:
+```sql
+-- not null dimension, if nulls are encountered this row will be rejected or an error is thrown
+dimension p_name is not nullable
+
+-- nullable column with default value specified, this matches the default behavior
+dimension ps_comment is nullable nullvalue ""
+```
 **** Timestamp Dimensions
+Columns that represent Date/Timestamp(for example: l_shipdate, o_orderdate) are stored in the index in the ISO 8061 DateTime Format. One of these columns can be identified as the fact row's timestamp column. As part of defining these columns you can specify the format of the Date/Timestamp column if the source column is stored as String; the string value is parsed and converted to an ISO DateTime String before being added to the Index. For example:
+
+```sql 
+-- l_shipdate is stored as "yyyy-MM-dd", it is the row's timestamp and 
+--    if null store "1992-01-01T00:00:00.000" in the index.
+timestamp dimension l_shipdate spark timestampformat "yyyy-MM-dd"
+                 is index timestamp
+                 is nullable nullvalue "1992-01-01T00:00:00.000"
+-- o_orderdate is a timestamp column, if it is a string in the source, it will be parsed a
+      timestamp dimension o_orderdate
+      timestamp dimension l_commitdate
+          is nullable nullvalue "1992-01-01T00:00:00.000"
+      timestamp dimension l_receiptdate
+          is not nullable
+```
 **** Metrics
 *** Populating an OLAP Index
 
