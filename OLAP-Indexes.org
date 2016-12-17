@@ -42,7 +42,7 @@ create olap index tpch_flat_index on orderLineItemPartSupplierBase
       )
 ```
 
-- The OLAP Index is defined on the //Fact Table// of a StarSchema. So you specify an index name and state that you are creating it on a facttable: ==create olap index tpch_flat_index on orderLineItemPartSupplierBase==
+- The OLAP Index is defined on the //Fact Table// of a StarSchema. So you specify an index name and state that you are creating it on a factable: ==create olap index tpch_flat_index on orderLineItemPartSupplierBase==
 - You must describe all the dimensions and metrics of the StarSchema and their details. 
 - The **dimensions** clause is a shortcut way of listing dimensions; this is a comma separated list of column names that will be treated as dimensions, they behavior(like nullable, null value) is set to the default.
 - The **metrics** clause is a shortcut way of listing metrics; this is a comma separated list of column names that will be treated as metrics, they behavior(like nullable, null value, aggregator) is set to the default.
@@ -54,3 +54,9 @@ create olap index tpch_flat_index on orderLineItemPartSupplierBase
 **** Dimensions
 **** Timestamp Dimensions
 **** Metrics
+*** Populating an OLAP Index
+
+** Partitioned OLAP Indexes
+*** Indexing Partitions
+
+** Spatial Columns
