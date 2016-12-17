@@ -54,7 +54,7 @@ create olap index tpch_flat_index on orderLineItemPartSupplierBase
 *** Specifying details of Dimensions and Metrics
 
 **** Dimensions
-For Dimension columns you can specify if they contain /null values/ and if yes how should they be mapped to values in the index. By default dimension columns are controlled by the *defaultNullBehavior* and *defaultNullValue* Options. By default these are set to =true= and =""= (empty string)  *TODO: add this to Format Options*
+For Dimension columns you can specify if they contain /null values/ and if yes how should they be mapped to values in the index. By default dimension columns are controlled by the *defaultNullBehavior* and *defaultNullValue* Options. By default these are set to =true= and '"'(empty string)  *TODO: add this to Format Options*
 
 You can use the =dimension= clause to specify behavior on a per column basis. For example:
 ```sql
