@@ -88,7 +88,7 @@ timestamp dimension l_receiptdate is not nullable
 ```
 
 **** Metrics
-Specify details about metrics using the =metric= clause: you can specify null mapping and what aggregation to use. The aggregation can be =doublemin, doublemax, doublesum, longmin, longmax, longsum, count, hll or javascript=. The /javascript/ aggregation is currently the way to specify arbitrary /calculations/ for aggregations. By default a metrics not nullable. For example
+Specify details about metrics using the =metric= clause: you can specify null mapping and what aggregation to use. The aggregation can be =doublemin, doublemax, doublesum, longmin, longmax, longsum, count, hll or javascript=. Use the /javascript/ aggregation to specify arbitrary /calculations/ on metrics. By default a metrics not nullable. For example
 ```sql
 -- o_totalprice is not nullable and its aggregator is doubleSum.
 metric o_totalprice aggregator doubleSum
