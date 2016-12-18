@@ -1,6 +1,6 @@
-We now provide an *OLAP FileFormat*, that can be used to create an OLAP Index on a *Star Schema*. The Index can contain any subset of the Dimensions and Metrics of the Star Schema, it can be partitioned by any column(s), dimensions maybe regular scalar values or spatial coordinates, and for metrics we support count, min, max, sum, hll aggregates and also arbitrary expressions using javascript. 
+The SparklineData *OLAP FileFormat*, that can be used to create an OLAP Index on a *Star Schema*. The Index can contain any subset of the Dimensions and Metrics of the Star Schema, it can be partitioned by any column(s), dimensions maybe regular scalar values or spatial coordinates, and for metrics we support count, min, max, sum, hll aggregates and also arbitrary expressions using javascript. 
 
-/Currently the index format is based on the Druid Smoosh file format/ and hence there is a close relation to the features provided by Druid Indexing; but please note we don't guarantee a one-to-one mapping of features to Druid Indexing, we expect the behavior/features to diverge as our implementation evolves.
+/Currently the index format is based on the Druid Smoosh file format/ and hence there is a close relation to the features provided by Druid Indexing; but please note we don't guarantee a one-to-one mapping of features to Druid Indexing, we expect the behavior/features to diverge as our implementation evolves. Details about the FileFormat can be found in the [[OLAP-Index-FileFormat][OLAP File Format]] page.
 
 ** Creating an OLAP Index
 Use the /Create Olap Index/ SQL command to define an OLAP Index on a [[Defining-a-Star-Schema][Star Schema]]. Here is an example:
