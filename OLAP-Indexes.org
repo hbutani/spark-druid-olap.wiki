@@ -88,6 +88,15 @@ timestamp dimension l_receiptdate is not nullable
 ```
 
 **** Metrics
+Specify details about metrics using the =metric= clause: you can specify null mapping and what aggregation to use. The aggregation can be =doublemin, doublemax, doublesum, longmin, longmax, longsum, count, hll or javascript=. The /javascript/ aggregation is currently the way to specify arbitrary /calculations/ for aggregations. By default a metrics not nullable. For example
+```sql
+-- o_totalprice is not nullable and its aggregator is doubleSum.
+metric o_totalprice aggregator doubleSum
+```
+
+*Why should an aggregator be specified with a metric?*
+The aggergation function is used to aggregator the facts to the *grain* of the index in case the index is created at a grain other than the raw facts. Basically this means if you don't specify all columns of the star schema to be included in the index than the raw rows are grouped by the dimensions in the index and the metric values for this level of data is computed by using the specified aggregation functions.
+
 *** Populating an OLAP Index
 
 ** Partitioned OLAP Indexes
