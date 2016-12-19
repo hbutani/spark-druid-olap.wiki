@@ -20,6 +20,8 @@ Things to cover
 |preferredSegmentSize|the ideal size for each index file for this Index. This should be around 0.5GB, but should be reduced if the number of rows is very large. The benefit of OLAP Index Filter Scans/Aggregate Scans is significantly reduced when the Index files are small|200MB|read from the spark.sparklinedata.spmd.segment.file.size SQLConfig|
 |requireAllSourceColumns|when set to true the index must contain all columns of the input StarSchema. Though this can be set of false, Query Acceleration currently works best for Indexes at the lowest grain of the StarSchema.|true|no|
 |indexFieldInfos|Is a json array for *IndexFieldInfo* specifications; we recommend you use the *Create OLAP Index* SQL command to specify dimension and metric details|empty List|no|
+|columnsAreNullByDefault|by default are source columns nullable|true|no|
+|defaultNullValueInIndex|by default what should be stored in the index for null values|""(empty string)| no|
 |path|This is used just like any other /Spark Datasource/; if specified the Index is created as an external table in Spark/Hive; if not specfied a managed table is created.|not specified|no|
 
 FollowUp sections
