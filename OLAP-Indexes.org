@@ -103,7 +103,52 @@ The aggergation function is used to aggregator the facts to the *grain* of the i
 
 *** Populating an OLAP Index
 
-** Partitioned OLAP Indexes
-*** Indexing Partitions
+```insert overwrite olap index tpch_flat_med_index of tpch_flat_med
+```
+
+*** Partitioned OLAP Indexes
+
+Sparkline OLAP indexes can be created from partitioned tables. The example below outlines creating an OLAP index from a partitioned Parquet table. 
+
+*** Create Parquet Partitioned Table on 100 GB Dataset( TPCH) 
+```
+CREATE TABLE if not exists tpch_100GB_par(o_orderkey integer,
+            o_custkey integer,
+     o_orderstatus string, o_totalprice double, o_orderdate string, o_orderpriority string,
+     o_clerk string,
+     o_shippriority integer, o_comment string, l_partkey integer, l_suppkey integer,
+     l_linenumber integer,
+     l_quantity double, l_extendedprice double, l_discount double, l_tax double,
+     l_returnflag string,
+     l_linestatus string, l_shipdate string, l_commitdate string, l_receiptdate string,
+     l_shipinstruct string,
+     l_shipmode string, l_comment string, ps_partkey integer,
+     ps_suppkey integer,
+     ps_availqty integer, ps_supplycost double, ps_comment string, s_name string, s_address string,
+     s_phone string, s_acctbal double, s_comment string, s_nation string,
+     s_region string, p_name string,
+     p_mfgr string, p_brand string, p_type string, p_size integer, p_container string,
+     p_retailprice double,
+     p_comment string, c_name string , c_address string , c_phone string , c_acctbal double ,
+     c_mktsegment string , c_comment string , c_nation string , c_region string, order_year string)
+     USING PARQUET
+     OPTIONS (path "s3a://tpchdataset/flattened_100GB_par")
+    partitioned by ( order_year)
+```
+*** Create OLAP Index on Partitioned Parquet Table ***
+```
+create olap index  tpch_flat_100GB_par_index on tpch_100GB_par
+dimensions "o_orderstatus,o_orderdate,o_orderpriority,o_shippriority,l_linenumber,l_returnflag,l_linestatus,l_shipdate,l_commitdate,l_receiptdate,l_shipinstruct,l_shipmode,s_name,s_phone,s_nation,s_region,p_name,p_mfgr,p_brand,p_type,p_size,p_container,c_mktsegment,c_name,c_phone,c_region,c_nation" 
+metrics "o_totalprice,l_quantity,l_extendedprice,l_discount,l_tax,ps_availqty,ps_supplycost,s_acctbal,p_retailprice,c_acctbal" 
+OPTIONS ( path "s3a://tpchdataset/flattened_100GB_par_index", indexSizeReduction "0.60" )
+partition by order_year
+
+```
+
+***Insert data into the Index ***
+```
+insert  olap index tpch_flat_100GB_par_index of tpch_100GB_par  partitions order_year = "1992"
+```
+
 
 ** Spatial Columns
