@@ -99,18 +99,21 @@ metric o_totalprice aggregator doubleSum
 
 *Why should an aggregator be specified with a metric?*
 
-The aggergation function is used to aggregator the facts to the *grain* of the index in case the index is created at a grain other than the raw facts. Basically this means if you don't specify all columns of the star schema to be included in the index than the raw rows are grouped by the dimensions in the index and the metric values for this level of data is computed by using the specified aggregation functions.
+The aggregation function is used to aggregator the facts to the *grain* of the index in case the index is created at a grain other than the raw facts. Basically this means if you don't specify all columns of the star schema to be included in the index than the raw rows are grouped by the dimensions in the index and the metric values for this level of data is computed by using the specified aggregation functions.
 
-*** Populating an OLAP Index
+**** Populating an OLAP Index
 
-```insert overwrite olap index tpch_flat_med_index of tpch_flat_med
+```
+insert overwrite olap index tpch_flat_med_index of tpch_flat_med
+
 ```
 
-*** Partitioned OLAP Indexes
+** Partitioned OLAP Indexes
 
 Sparkline OLAP indexes can be created from partitioned tables. The example below outlines creating an OLAP index from a partitioned Parquet table. 
 
 *** Create Parquet Partitioned Table on 100 GB Dataset( TPCH) 
+
 ```
 CREATE TABLE if not exists tpch_100GB_par(o_orderkey integer,
             o_custkey integer,
@@ -135,7 +138,7 @@ CREATE TABLE if not exists tpch_100GB_par(o_orderkey integer,
      OPTIONS (path "s3a://tpchdataset/flattened_100GB_par")
     partitioned by ( order_year)
 ```
-*** Create OLAP Index on Partitioned Parquet Table ***
+*** Create OLAP Index on Partitioned Parquet Table 
 ```
 create olap index  tpch_flat_100GB_par_index on tpch_100GB_par
 dimensions "o_orderstatus,o_orderdate,o_orderpriority,o_shippriority,l_linenumber,l_returnflag,l_linestatus,l_shipdate,l_commitdate,l_receiptdate,l_shipinstruct,l_shipmode,s_name,s_phone,s_nation,s_region,p_name,p_mfgr,p_brand,p_type,p_size,p_container,c_mktsegment,c_name,c_phone,c_region,c_nation" 
@@ -145,10 +148,10 @@ partition by order_year
 
 ```
 
-***Insert data into the Index ***
+*** Insert data into the Index 
 ```
 insert  olap index tpch_flat_100GB_par_index of tpch_100GB_par  partitions order_year = "1992"
 ```
 
 
-** Spatial Columns
+** Spatial Columns 
