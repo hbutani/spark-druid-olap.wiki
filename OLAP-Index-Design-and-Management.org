@@ -335,7 +335,7 @@ Given these estimates, we configure an Indexing Job like this:
   duration.
 
 So when defining an OLAP Index you should provide the
---index_size_per_partition,index_preferred_segment_size--
+=index_size_per_partition,index_preferred_segment_size=
 If you don't specify these, we will try to estimate these based on
 the source storage size and an estimate of avg. row size based on
 datatypes. But this will be very error prone, so we strongly
@@ -343,7 +343,7 @@ recommend that the above parameters be set during index creation.
 
 In addition during each insert statement(Indexing Job) you should set
 a system parameter:
---spark.sparklinedata.spmd.num_partitions_indexed-- to indicate how
+=spark.sparklinedata.spmd.num_partitions_indexed= to indicate how
 many Index partitions are being inserted into. Again we will try to
 estimate this from the insert partition clause and the source
 partitions, but this will assume that the index has the same
@@ -351,7 +351,7 @@ partitions as the source DataSet. In cases this is not true, you
 should set this parameter or the Index Segments may not have optimal
 sizes.
 
--- draw picture 
+[[https://github.com/SparklineData/spark-druid-olap/blob/master/docs/images/Indexing.png]]
 
 #+begin_example
 create olap index
@@ -367,3 +367,4 @@ create olap index
 *** Periodic addition of Facts
 *** Handling Restate of Facts
 *** Manually Optimizing the Index
+
