@@ -1,0 +1,369 @@
+The Indexing process should be reasonably quick and the Index Segment
+files created should be 'just right'(not too small or too large) for
+optimal Query performance. First of all what do we mean by
+*reasonably quick* and *just right*?
+
+** Indexing performance
+
+The creation of an OLAP Index is a
+     computationally intensive process. It is very similar to
+     creating an /Inverted Index/, and the performance is impacted by
+     the number of dimensions being indexed and their individual
+     cardinalities. Large cardinality dimensions can put significant
+     memory pressure on Indexing tasks, which can cause huge GC
+     overheads. The OLAP Index is physically organized into
+     *Segments*, each Indexing Task produces 1 or more Segments. The
+     optimal concurrency of an Indexing Job depends on the total size of the
+     Input and on the Logical Partitioning scheme of the data. We
+     talk more about this in the next point on /Index Segment
+     Size/. Assuming each Indexing Task is getting enough data to
+     index then based on the number and cardinalities of your
+     dimensions, and roughly the number of rows per Segment, you can
+     get a good estimate of how fast Indexing should go. For example
+     when Indexing the /TPCH/ dataset when we index all dimensions
+     except the comment fields we observe an Indexing speed per task
+     of around 1MB/sec. We will show you how having such an estimate
+     can be used to get a reasonably good idea of how long Indexing
+     shoudl take. The *rowFlushBoundary* parameter will help mitigate
+     GC impact(we will talk about this in detail when we walk through
+     a detailed example). 
+
+** Index Segment Size
+The core advantage of an OLAP Index is in
+     being able to answer ad-hoc slice-and-dice like Queries very
+     very quickly. There is no magic here, this power comes from how
+     an OLAP Index is structured: Inverted Index like structures for
+     Dimension Values, columnar structure for all columns, encodings
+     that provide significant compression etc. For the OLAP Index to
+     work for a very wide range of Query types( queries with very
+     wide or narrow constraining predicates, queries that compute lot
+     of or small amounts of output, queries that aggregate or just
+     scan etc) the Index must be divided into Segments that are
+     neither too small or too large. Roughly, Query processing happens
+     in 2 stages: each Segment is processed to get an intermediate
+     answer and then all intermediate results are combined.  
+
+Now if you divide your Index into a lot of small Segments than the
+second stage can dominate Query processing, significantly diluting
+the value of an OLAP Index. Whereas if your Segment sizes are too
+large, certain Queries may cause significant memory pressure on the
+runtime, and GC issues can start to dominate Query processing. Hence
+there is a *just right* size for Index Segments, this is in the range
+of a few 100s of MB range with the additional condition that each
+Segment not have more than a few million facts.
+
+Another important aspect that has a huge impact on Index Segment
+layout, is the logical partitioning scheme to be employed. So if you
+know that a lot of Queries are constrained to a time period than it
+makes sense to partition your data by Day(or Week or Quarter or Year)
+so that during Query Processing *Partition Pruning* kicks in and in a
+typical case only a few Segments are processed.
+
+** Index Partitioning Scheme
+The partition scheme you choose has a major on 3 aspects of OLAP
+Indexing:
+- Segment Size :: using columns that have a very high cardinality
+                  has a  major drawback: this may lead to large
+                  numbers of very small Index Segments. In this case
+                  Query performance will further be affected by the
+                  time it takes to do Partition Pruning on large
+                  number of partitions.
+- Index Update :: periodically new facts need to be indexed, and also
+                  old facts may have to be restated. Currently we
+                  only support addition of new facts provided the
+                  Index and Raw data have the same partition
+                  scheme. The case we are focusing on is when the Raw
+                  data is primarily partitioned by time say Day and
+                  periodically new partitions are added to the Source
+                  DataSet. The pipeline that adds new partitions to
+                  the Source Dataset should be extended to trigger
+                  indexing of these partitions. (We plan to
+                  provide a Change-Data-Capture in a future release,
+                  which will relax this constrain)
+- Indexing Job :: When Indexing a non-partitioned dataset, it is
+                  relatively easy to get a sense of the optimal
+                  parallelism and hence distribution of data to
+                  utilize the cluster resources optimally. Any Task
+                  can be given any slice of the Source Dataset, we
+                  only need to distribute the data evenly among the
+                  Tasks. When indexing multiple partitions of a
+                  partitioned dataset, a Task needs to handle each
+                  partitions data as a separate output bucket(it will
+                  be helpful here if you read about Dynamic Partitioning
+                  in Spark). This can cause small Segment files
+                  and/or significant memory pressure(based on how
+                  many dynamic partition a task has to handle). *We
+                  attempt to avoid this, by ensuring Tasks get data
+                  in an orderly fashion*(partition by partition)
+
+So there are several things to keep in mind during Indexing: the
+Indexing performance, your Index update strategy and Index Segment
+sizes. If Segments are not created with *reasonable* sizes than Query
+performance can be very adversely affected. Next we walk through a
+detailed example that we think is a fairly typical scenario; we also 
+provide commentary on if and how you can handle scenarios that deviate
+from this 'typical' scenario.
+
+* A Typical Scenario: Indexing a Sales Dataset
+
+Consider that you have a DataSet about Sales Facts, where for each
+Sales Item detailed information about the Part, Supplier, Customer
+and Order is available. For this aware of the /TPCH Benchmark/ the
+example schema here is built from that DataSet. Assume that you get a
+monthly dump of Sales Facts, and that your starting point is Data for
+the past 5 years. Based on your Analytics workloads you have decided
+that SparklineData SNAP platform has the potential to  provide significant acceleration
+and management benefits. So you want to try it out. Let's assume your
+Source Dataset has the following structure
+
+#+begin_example
+CREATE TABLE if not exists sales_fact(
+      o_orderkey integer, o_orderstatus string, o_clerk string, 
+      o_shippriority integer,  o_totalprice double, 
+
+      l_returnflag string, l_linestatus string, l_shipdate string, 
+      l_commitdate string, l_receiptdate string, l_shipinstruct string, 
+      l_shipmode string, l_quantity double, l_extendedprice double, 
+      l_discount double, l_tax double,
+
+      p_name string,p_mfgr string, p_brand string, 
+      p_type string, p_size integer, p_container string,
+      p_retailprice double,
+
+      s_phone string, s_acctbal double, s_nation string,
+      s_region string,  ps_availqty integer, ps_supplycost double, 
+
+      c_name string , c_address string , c_phone string , 
+      c_acctbal double,
+
+      ship_year string, ship_month string
+)
+USING com.databricks.spark.csv
+OPTIONS (path "src/test/resources/tpch/datascale1/orderLineItemPartSupplierCustomer.small",
+         header "false", 
+         delimiter "|"
+        )
+partitioned by (shipYear, shipMonth)
+#+end_example 
+   
+The Dataset:
+- is at the *grain* of individual Sales LineItems.
+- Each LineItem has information about the Order, LineItem, Part,
+  Supplier and Customer and several Timestamps about this Sales Item.
+- we are capturing the Price, Quantity, Discount, Tax and other
+  metrics  about each LineItem.
+- we also have recorded other metrics with this Fact that are
+  measurements about the Dimension/Context of this Fact: like the
+  Size and Price of a Part, the Account Balance of a Supplier
+  etc. This is a common technique of /flattenning/ all information
+  about a Fact to the grain of the Fact.
+- The DataSet is partitioned by ShipYear and ShipMonth. The primary
+  reasoning a partition scheme is to facilitate the process to
+  consuming new Facts. In our scenario assume we get a dump of new
+  Facts at the end of every month that were shipped in that month.
+  We could have secondary partition schemes such as further
+  partitioning by Supplier in our case. The secondary partition
+  scheme is driven by a combination of how data is received and of
+  impact on Query Performance(using Partition Pruning).
+
+*Alternate Scenarios/Not Covered Details*
+#+begin_example
+1. Though we will not about it in our  example, if is ok to have the data further partitioned by say
+   supplier. The restrictions on partitions are driven by how and what we support for indexing
+   new facts and restated facts. We will get into this when we design the OLAP Index.
+2. In our example we are describing the Indexing of 'Flattened' Dataset. We support Indexing of a
+   Star/SnowFlake Schema. You need to describe the Star Schema before creating the OLAP Index. We have
+   several examples of this on our wiki. In our example here we describe the Indexing processes for a
+   Flattened Dataset, because the Star Schema doesn't add any new conceptual points but makes our SQLs
+   very long.
+#+end_example
+
+** Defining the OLAP Index.
+As we have explained at the start of this page, our design is based
+on the following criteria:
+
+*** What to Index 
+What is the Grain of your Index and what
+                   information is included in the Index. We require
+                   that the Index be at the same grain as the
+                   Facts(support for different Indexing Grains will
+                   be provided through our Cube Management system in
+                   a future release). You can choose to exclude
+                   attributes/columns from the Index: a good example
+                   of this is a *Comment* field; slice-and-dice
+                   workloads typically don't involve analysis of
+                   comments. But removal of a field should not change
+                   the grain of the Index. For example removing the
+                   partName from the Index in our example will mean
+                   that multiple lineItems in an order Parts with the
+                   same brand will be combined into a single row. *We
+                   don't enforce this restriction, but Query Rewrites
+                   assume this is true*
+
+*** The Index Partition scheme
+Ideally you want the Index Partition scheme to be solely based on the
+boost this can provide via Partition Pruning to your Analytic
+Workload. But this assumes that the cost of updating an Index matches
+the amount of data being updated. Requiring that the Index be
+recreated on every batch update event is usually a non starter
+design. In a future release we plan to support a
+*Change-Data-Capture* process that will allow OLAP Indexes to be
+given *Change Files* containing Insert-Update-Delete information
+about Facts. But for now we only allow new Index Partitions to be
+added and existing Partitions to be re-indexed. It is not uncommon to
+disallow restating of facts(update of existing facts) but to handle
+all change as Type II changes. In this case the Source Partition
+scheme is based on how new facts are received into the Analytic
+Warehouse. Typically this is a Time-based primary partition and
+optionally a secondary partition based on other business factors like
+supply-chain your IT infrastructure etc. So in a Sales scenario you
+could be receiving new facts every day from each region. Each batch
+of Facts maybe arriving on a different schedule. Ocassionally you
+would need to redo a batch because of errors along the ETL
+pipeline. In our example we assume new batches come every month. 
+
+We don't impose any restriction on the partition scheme you choose
+for the OLAP Index, but the only operations we allow today are: the
+ability to add new  rows to new or existing partitions, or to
+re-index an existing partition. Further these have to be manually
+managed by your DBA team. These have to be done so that Segment sizes
+are optimal and Indexing time is acceptable.
+
+Let us go over a couple of Scenarios for our example:
+
+*Year based Indexing*
+
+For our example scenario you realize that Index
+Segments at the Month level are not optimal. So you setup the Index
+to have a shipYear partition scheme. 
+- the initial Indexing goes great because the data for the initial years
+  are not broken down by Month, and hence the Segments have good
+  sizes, the Queries are running fast.
+- now as new data arrives every Month, the new Segments are small and
+  this smallness effect can accumulate over time. 
+  - we recommend you periodically, say  every Quarter re-index the
+    current Year's data; so that the Segments are created with
+    optimal size. In a future release we will provide automation
+    tools for such a process, but for now you need to manage this on
+    your known.
+  - apart from manual management, the other potential issue is
+    handling restated facts: what if you realize that the data from 3
+    months back was incorrect and had to be reloaded into the
+    system. Now the state of the Index may require you to re-index a
+    Year's worth of Data.
+
+
+ *Supplier based Indexing*
+
+Based on your Query Workload you realize that most Analysis is done
+at a Supplier and Geographic level, so partitioning the Index by
+Supplier Region has a huge benefit on Query Processing. You also
+check that there is no issue with small Segments, as for each Region
+we get large amounts of Sales Facts every month. You could setup your
+Index partitioned by supplier-region; now every month each
+supplier-region index partition receives new Segments. The issue
+arises on how to handle 'restating' events. If we realize that a
+particular Month's data needs to be reloaded, there is no way to
+re-index only these facts. At least based on the SQL verbs we
+provide(insert olap index). These restating facts events would be
+very costly from an Index maintenance perspective. 
+We should point out here that a key point of an OLAP index is to
+support arbitrary slice-and-dice: so the physical partition scheme
+should not have a major Query penalty/boost on any Query performance:
+i.e. even without Partition Pruning Query Performance should be very
+good if the Query is on a small slice of the Dataset. Net-net
+choosing an Index partition scheme is possible, but beware of Index
+maintenance cost and the boost from a custom scheme may not be as
+much as you think.
+
+  
+*** Index Segment Size and Indexing Job Performance 
+Ok now that we have settled on what to Index and how to partition the
+Index, let's get into the details of the Indexing Jobs. We need the
+Index Segments to be reasonably sized and we want both the initial
+Indexing Job and periodic Jobs to utilize the available cluster
+resources well.
+
+* Deciding on Index Segment Sizes*
+So let's say we have 5 years worth of data. We need to gather the
+following information:
+- storage size :: This can be gathered by issuing a --hdfs dfs
+                  -count-- command. Find out the total size and the
+                  per partition size.
+- number of rows :: Record the total number of rows and the
+                    avg. number of rows per partition.
+- reduction in size when indexed :: This is a measure of the size of
+     the index relative to the source size. The best way to do get
+     this is to index a sample of the source, say around 1-5GB of
+     data with at least a million rows. 
+
+So say in our case, the parameters have the following values:
+#+begin_example
+total_storage_size=120GB
+avg_storage_per_partition=2GB
+total_number_rows=120 million
+avg_rows_per_partition=2 million
+index_reduction_percent=30%
+#+end_example
+
+Given this, you can estimate:
+#+begin_example
+total_index_size=84GB
+avg_index_size_per_partition=1.4GB
+
+source_per_row_size=1000 bytes
+
+-- assuming segments of about 350mb
+total_number_of_segments=240
+avg_number_segments_per_partition=4
+number_of_rows_per_segment=500K
+#+end_example
+
+Given these estimates, we configure an Indexing Job like this:
+- based on the insert statement's partition specification(or lack of
+  it) we know how many partitions are being indexed.
+- from this we can estimate the number of segments that are being
+  generated.
+- this is set as the parallelism of the job.
+- before the Indexing creation Stage(the last stage) in the Job the
+  data is redistributed based on the partition columns of the Index,
+  and is ordered by them and the timestamp column of the Index(if the Index
+  has a timestamp). This ensures an Indexing Task handles only a
+  few(ideally 1) segment creation. The ordering ensures that at any
+  given time the Index creation task is only processing 1 segment, so
+  the memory footprint per task is fairly constant for its entire
+  duration.
+
+So when defining an OLAP Index you should provide the
+--index_size_per_partition,index_preferred_segment_size--
+If you don't specify these, we will try to estimate these based on
+the source storage size and an estimate of avg. row size based on
+datatypes. But this will be very error prone, so we strongly
+recommend that the above parameters be set during index creation.
+
+In addition during each insert statement(Indexing Job) you should set
+a system parameter:
+--spark.sparklinedata.spmd.num_partitions_indexed-- to indicate how
+many Index partitions are being inserted into. Again we will try to
+estimate this from the insert partition clause and the source
+partitions, but this will assume that the index has the same
+partitions as the source DataSet. In cases this is not true, you
+should set this parameter or the Index Segments may not have optimal
+sizes.
+
+-- draw picture 
+
+#+begin_example
+create olap index
+#+end_example
+
+*Alternate Scenarios/Not Covered Details*
+- no partitioning
+- Star Schema
+
+
+
+** Managing the OLAP Index
+*** Periodic addition of Facts
+*** Handling Restate of Facts
+*** Manually Optimizing the Index
