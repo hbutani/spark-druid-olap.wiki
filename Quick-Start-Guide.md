@@ -1,5 +1,5 @@
 There are 3 options of quickly get started.
-- You can use our [Cluster Spin Too](https://github.com/SparklineData/spark-druid-olap/wiki/Cluster-Spinup-Tool) to spin up an AWS EMR cluster with Druid daemons setup and the TPCH(datascale 1 or datascale 100) datasets and Table metadata setup. Once started look at our [[Sample Queries]] for examples; the [[User Guide]] has more details on how to configure and understand query processing.
+- You can use our [Cluster Spin Tool](https://github.com/SparklineData/spark-druid-olap/wiki/Cluster-Spinup-Tool) to spin up an AWS EMR cluster with Druid daemons setup and the TPCH(datascale 1 or datascale 100) datasets and Table metadata setup. Once started look at our [[Sample Queries]] for examples; the [[User Guide]] has more details on how to configure and understand query processing.
 - If you want to setup an environment on your own, follow the instructions on this page. We provide you with instructions to setup a dev. environment and instructions on how to index datasets. We have provide a sample for the TPCH dataset and a demo Retail dataset.
 
 ## Environment Setup
