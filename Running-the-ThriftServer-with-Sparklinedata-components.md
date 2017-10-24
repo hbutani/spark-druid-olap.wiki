@@ -1,4 +1,4 @@
-1. Download the latest sparklinedata jar from [Releases](https://github.com/SparklineData/spark-druid-olap/releases/tag/0.1.0)
+1. Download the latest sparklinedata jar from [Releases](https://github.com/SparklineData/spark-druid-olap/releases/)
 
 2. Copy the scripts from [our Repo](https://github.com/SparklineData/spark-druid-olap/tree/master/scripts) to your spark sbin directory
 
