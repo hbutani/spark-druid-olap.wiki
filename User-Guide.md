@@ -1,4 +1,4 @@
-  - [Defining a DataSource on a Flattened Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a Druid-DataSource-on-a-Flattened-Dataset)
+  - [Defining a DataSource on a Flattened Dataset](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a%20Druid-DataSource-on-a-Flattened-Dataset)
   - [Defining a Star Schema](https://github.com/SparklineData/spark-druid-olap/wiki/Defining-a-Star-Schema)
   - [Sample Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Sample-Queries)
   - [Approximate Count and Spatial Queries](https://github.com/SparklineData/spark-druid-olap/wiki/Approximate-Count-and-Spatial-Queries)
